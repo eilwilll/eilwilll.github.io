@@ -11,17 +11,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=21" />
-  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=21" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="https://eilwilll.github.io/million-case-preview/preview.jpg" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/million-case-preview/preview.jpg" />
+  <meta property="og:image:width" content="1733" />
+  <meta property="og:image:height" content="907" />
   <meta property="og:url" content="https://eilwilll.github.io/" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=21" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/million-case-preview/preview.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -325,7 +325,7 @@
         killerTape: './killer-tape.jpg',
         vladimirOffice: './vladimir-office.jpg',
         celebration: './celebration.jpg',
-        twitterPreview: './twitter-preview.jpg'
+        twitterPreview: 'https://eilwilll.github.io/million-case-preview/preview.jpg'
       }
     };
 
@@ -343,6 +343,13 @@
         title: 'إشعار: تم رفض الأمر وتفعيل المراقبة',
         text: 'تجاوزت تعليمات فلاديمير... القناة فُتحت بالكامل وبدأ التحذير الأخير.',
         bannerClass: 'bg-rose-950/90 border-red-500 text-red-200'
+      },
+      wrongCode: {
+        tag: 'DECRYPT FAILED // INTRUSION ALERT',
+        source: 'LOCK_SYSTEM',
+        title: 'انتبه زين!',
+        text: 'الرمز اللي دخلته غلط. ركّز في التسلسل وفي توقيت فلاديمير وحاول من جديد.',
+        bannerClass: 'bg-red-950/95 border-red-500 text-red-200'
       }
     };
 
@@ -482,7 +489,7 @@
       currentStage: 1,
       clues: [],
       vladimirChoice: null,
-      secretCode: '2026'
+      secretCode: '7934'
     };
 
     const mainContainer = document.getElementById('mainContainer');
@@ -553,7 +560,7 @@
 
     function renderStage2() {
       updateProgress(2, 'STAGE 02 / 06 — VHS ARCHIVE', 33, 'bg-red-600');
-      addClue('تردد التسجيل (كيلر)', 'تم رصد رمز التردد <span class="font-mono-tech text-white font-bold">2026</span> داخل تسجيل كيلر القديم.');
+      addClue('المفتاح الأول (تسلسل كيلر)', 'السلسلة: <span class="font-mono-tech text-white font-bold" dir="ltr">4, 9, 19, 39, [?]</span> — استخرج الرقم الخامس ليكون أول خانتين.');
 
       mainContainer.innerHTML = `
         <div class="w-full max-w-xl fade-in space-y-5">
@@ -564,7 +571,7 @@
               <span class="flex items-center gap-1.5 text-red-500 font-bold">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC ●
               </span>
-              <span>CAM_04 // FREQ: <strong class="text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded">2026</strong></span>
+              <span dir="ltr">SEQ: <strong class="text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded">4, 9, 19, 39, [?]</strong></span>
             </div>
 
             <div class="flex items-center justify-center gap-1 h-10 my-3 opacity-80">
@@ -577,7 +584,7 @@
                 "إذا وصلك هذا التسجيل... فهذا يعني أنهم لم يتمكنوا من إخفائه. سيظهر شخص يحاول إيقافك ويطلب منك تسليم الملف... لا تثق به."
               </p>
               <p class="text-sm sm:text-base leading-relaxed text-red-400 font-semibold">
-                "الملف السري <span class="font-mono-tech text-white">1000000_FINAL</span> مقفل... تذكر رقم التردد <span class="font-mono-tech text-emerald-400 underline">2026</span>."
+                "الملف السري <span class="font-mono-tech text-white">1000000_FINAL</span> مقفل... أول رقمين هما الحد الخامس في التسلسل: <span class="font-mono-tech text-emerald-400" dir="ltr">4, 9, 19, 39, [?]</span>."
               </p>
             </div>
           </div>
@@ -593,6 +600,7 @@
 
     function renderStage3() {
       updateProgress(3, 'STAGE 03 / 06 — SWAT INTERVENTION', 50, 'bg-emerald-600');
+      addClue('المفتاح الثاني (توقيت فلاديمير)', 'توقيت الاعتراض <span class="font-mono-tech text-white font-bold">23:47</span> — احسب الدقائق المتبقية لمنتصف الليل، ثم (الدقائق × 3 − 5) لآخر خانتين.');
 
       mainContainer.innerHTML = `
         <div class="w-full max-w-xl fade-in space-y-5">
@@ -601,7 +609,7 @@
 
             <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3">
               <div>
-                <div class="font-mono-tech text-xs text-emerald-400 font-bold tracking-widest">OFFICIAL TRANSMISSION</div>
+                <div class="font-mono-tech text-xs text-emerald-400 font-bold tracking-widest">OFFICIAL TRANSMISSION // 23:47</div>
                 <h2 class="font-mono-tech text-lg sm:text-xl font-extrabold text-white mt-0.5">VLADIMIR — SWAT COMMAND</h2>
               </div>
               <span class="px-2.5 py-1 rounded bg-red-950/80 border border-red-700 text-red-400 font-mono-tech text-[10px] font-bold">
@@ -610,8 +618,8 @@
             </div>
 
             <div id="vladimirDialogue" class="space-y-3 text-sm sm:text-base text-emerald-100 leading-relaxed">
-              <p>"هنا القائد فلاديمير من وحدة SWAT. تم رصد وصولك إلى تسجيل غير مصرح به."</p>
-              <p class="text-emerald-300 font-semibold">"أمر رسمي: سلّم التسجيل فورًا وأوقف هذا التحقيق. هذه القضية مغلقة."</p>
+              <p>"هنا القائد فلاديمير من وحدة SWAT. تم رصد وصولك إلى تسجيل غير مصرح به عند الساعة <span class="font-mono-tech text-white font-bold">23:47</span>."</p>
+              <p class="text-emerald-300 font-semibold">"أمر رسمي: سلّم التسجيل فورًا وأوقف هذا التحقيق. (الشفرة المتبقية: الدقائق المتبقية لمنتصف الليل × 3 − 5)"</p>
             </div>
 
             <div id="vladimirChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -651,10 +659,10 @@
       } else {
         addClue('تدخل فلاديمير', 'اخترت رفض الأمر ومواصلة التحقيق، فظهر إشعار اختراق مع المقطع بعد التشويش.');
       }
-      triggerHandoverStaticAndHorror(choice);
+      triggerHandoverStaticAndHorror(choice, () => renderStage4());
     }
 
-    function triggerHandoverStaticAndHorror(choice = 'refuse') {
+    function triggerHandoverStaticAndHorror(choice = 'refuse', onDone = () => renderStage4()) {
       const modal = document.getElementById('horrorInterludeModal');
       const staticLayer = document.getElementById('staticLayer');
       const videoLayer = document.getElementById('horrorVideoLayer');
@@ -680,7 +688,7 @@
         const onVideoDone = () => {
           videoEl.removeEventListener('ended', onVideoDone);
           videoEl.removeEventListener('error', onVideoDone);
-          finishHorrorInterlude();
+          finishHorrorInterlude(onDone);
         };
 
         videoEl.addEventListener('ended', onVideoDone);
@@ -692,7 +700,7 @@
       }, 1200);
     }
 
-    function finishHorrorInterlude() {
+    function finishHorrorInterlude(onDone = () => renderStage4()) {
       const modal = document.getElementById('horrorInterludeModal');
       const videoEl = document.getElementById('horrorInterludeVideo');
       try {
@@ -701,7 +709,7 @@
       } catch (e) {}
       audioCtrl.stopAll();
       modal.classList.add('hidden');
-      renderStage4();
+      if (typeof onDone === 'function') onDone();
     }
 
     function renderStage4() {
@@ -715,12 +723,12 @@
             <div class="space-y-1">
               <div class="font-mono-tech text-xs text-burgundy font-bold">ENCRYPTED ARCHIVE</div>
               <h2 class="font-mono-tech text-xl font-extrabold text-white">1000000_FINAL</h2>
-              <p class="text-xs text-neutral-400">أدخل رمز التردد الذي ظهر في تسجيل كيلر لفك التشفير</p>
+              <p class="text-xs text-neutral-400">أدخل الرمز المكون من 4 أرقام (ناتج كيلر + ناتج فلاديمير)</p>
             </div>
 
             <input id="codeInput" type="tel" maxlength="4" placeholder="----" class="w-full text-center font-mono-tech text-3xl tracking-[0.5em] py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400 focus:outline-none focus:border-emerald-500" />
 
-            <div id="codeError" class="text-xs text-red-500 hidden">الرمز غير صحيح. راجع ملف الأدلة أو التسجيل.</div>
+            <div id="codeError" class="text-xs text-red-500 hidden">الرمز غير صحيح. راجع ملف الأدلة أو المراحل السابقة.</div>
 
             <div class="flex gap-2">
               <button type="button" onclick="verifySecretCode()" class="flex-1 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition active:scale-95">
@@ -732,7 +740,7 @@
             </div>
 
             <div id="hintBox" class="hidden text-xs text-burgundy bg-rose-950/30 border border-rose-900/50 rounded-lg p-2.5">
-              تلميح: رقم التردد الذي ذكره كيلر في المرحلة الثانية هو <span class="font-mono-tech font-bold">2026</span>.
+              تلميح: في التسلسل كل حد يساوي ضعف اللي قبله + 1، وفي وقت 23:47 احسب كم باقي على منتصف الليل.
             </div>
           </div>
         </div>
@@ -769,6 +777,10 @@
         });
       } else {
         document.getElementById('codeError').classList.remove('hidden');
+        triggerHandoverStaticAndHorror('wrongCode', () => {
+          const input = document.getElementById('codeInput');
+          if (input) input.value = '';
+        });
       }
     }
 
@@ -870,7 +882,7 @@
           </button>
 
           <p id="finalMilestoneNote" class="hidden pt-2 text-base sm:text-lg font-mono-tech font-bold text-white tracking-wide fade-in">
-            Your first million — and so well deserved! 
+            Your first million — and so well deserved! ❤️
           </p>
         </div>
       `;
@@ -895,9 +907,7 @@
     function triggerAfterStage6Static() {
       runStaticBurst(1200, 'SIGNAL STATIC // MILLION MILESTONE', () => {
         const noteEl = document.getElementById('finalMilestoneNote');
-        if (noteEl) {
-          noteEl.classList.remove('hidden');
-        }
+        if (noteEl) noteEl.classList.remove('hidden');
         startConfetti();
       });
     }
