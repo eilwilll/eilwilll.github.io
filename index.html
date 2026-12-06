@@ -86,15 +86,15 @@
           <span>الأدلة</span><span class="font-mono-tech text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-full" id="clueCountBadge">0</span>
         </button>
         <button id="muteBtn" type="button" onclick="toggleMute()" class="flex items-center justify-center w-9 h-8 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-300" title="كتم / تشغيل المؤثرات">
-          <span id="muteIcon">🔊</span>
+          <span id="muteIcon">SFX</span>
         </button>
       </div>
     </div>
     <div class="max-w-3xl mx-auto mt-2.5">
       <div class="flex justify-between text-[10px] font-mono-tech text-neutral-500 mb-1">
-        <span id="stageLabel">STAGE 01 / 06 — SIGNAL</span><span id="progressPercent">16%</span>
+        <span id="stageLabel">STAGE 01 / 06 — THE LAST SIGNAL</span><span id="progressPercent">0%</span>
       </div>
-      <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden"><div id="progressBar" class="h-full bg-red-600 transition-all duration-700" style="width:16%"></div></div>
+      <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden"><div id="progressBar" class="h-full bg-red-600 transition-all duration-700" style="width:0%"></div></div>
     </div>
   </header>
 
@@ -116,7 +116,10 @@
           <div class="flex justify-between"><span class="text-neutral-500">حالة الملف:</span><span class="font-mono-tech text-red-500">TAMPERED</span></div>
         </div>
       </div>
-      <p class="text-sm text-neutral-300">ثلاثة أشخاص مرّوا على الملف. واحد منهم فقط يعرف أين ذهبت الدقائق الإحدى عشرة.</p>
+      <div class="space-y-3 text-right"><p class="text-sm text-neutral-300 leading-7">ثلاثة أشخاص مرّوا على الملف. واحد منهم فقط يعرف أين ذهبت الدقائق الإحدى عشرة. لا أحد منهم سيخبرك بالحقيقة كاملة.</p>
+        <div class="grid gap-2 sm:grid-cols-3"><div class="rounded-xl border border-red-900/60 bg-red-950/20 p-3"><div class="font-mono-tech text-xs text-red-400 font-bold">KILLER</div><div class="text-xs text-neutral-400 mt-1">THE VOICE</div><p class="text-xs leading-6 text-neutral-300 mt-2">صاحب التسجيل المجهول. ترك رسائل تحذيرية ويبدو أنه يعرف أكثر مما يقول.</p></div><div class="rounded-xl border border-emerald-900/60 bg-emerald-950/20 p-3"><div class="font-mono-tech text-xs text-emerald-400 font-bold">VLADIMIR</div><div class="text-xs text-neutral-400 mt-1">THE COMMANDER</div><p class="text-xs leading-6 text-neutral-300 mt-2">مسؤول الأمن. أصدر أمرًا بإيقاف التحقيق، لكنه يملك سجلًا زمنيًا قد يثبت براءته.</p></div><div class="rounded-xl border border-neutral-700 bg-neutral-900/50 p-3"><div class="font-mono-tech text-xs text-neutral-200 font-bold">THE ARCHIVIST</div><div class="text-xs text-neutral-400 mt-1">THE KEEPER</div><p class="text-xs leading-6 text-neutral-300 mt-2">أمين الأرشيف. لا يتحدث كثيرًا، ويصر على أن بعض الملفات لا يجب أن تُفتح.</p></div></div>
+        <p class="text-[10px] text-neutral-500">Some memories are deleted. Some are protected. And some are waiting for you.</p><p class="text-[10px] text-neutral-600">الشخصيات والأحداث خيالية ضمن تجربة اللعبة.</p>
+      </div>
       <button id="playRecordingBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono-tech font-bold tracking-wider text-sm pulse-red">▶ OPEN THE CASE</button>
       <p class="text-[11px] text-neutral-500">تبدأ المؤثرات الصوتية بعد الضغط. لا توجد موسيقى في هذه التجربة.</p>
     </div>
@@ -285,7 +288,7 @@ function renderEvidenceList(){
   evidenceList.innerHTML=state.clues.map(c=>`<div class="p-3 rounded-xl bg-neutral-900 border border-neutral-800"><div class="font-bold text-red-400 text-xs mb-1">${c.title}</div><div class="text-neutral-300 text-xs leading-relaxed">${c.detail}</div></div>`).join('');
 }
 function toggleEvidenceDrawer(){document.getElementById('evidenceDrawer').classList.toggle('hidden');}
-function toggleMute(){const muted=audioCtrl.toggleMute();document.getElementById('muteIcon').textContent=muted?'🔇':'🔊';}
+function toggleMute(){const muted=audioCtrl.toggleMute();document.getElementById('muteIcon').textContent=muted?'MUTED':'SFX';}
 function updateProgress(stage,label,pct,color='bg-red-600'){
   state.currentStage=stage;stageLabel.textContent=label;progressPercent.textContent=pct+'%';
   progressBar.style.width=pct+'%';progressBar.className=`h-full transition-all duration-700 ${color}`;
@@ -297,164 +300,116 @@ function bindPlayButton(){
 }
 bindPlayButton();
 
+function hint(level){
+  const el=document.getElementById('hint-'+level);
+  if(el)el.classList.toggle('hidden');
+}
 function renderStage2(){
-  updateProgress(2,'STAGE 02 / 06 — THE KILLER TAPE',33);
-  addClue('الأثر الأول: تسجيل كيلر','الشريط يحتوي على توقيتات متباعدة. الفواصل الزمنية تتضاعف في كل مرة.');
+  updateProgress(1,'STAGE 01 / 06 — THE LAST SIGNAL',16);
   mainContainer.innerHTML=`
   <div class="w-full max-w-xl fade-in space-y-5">
-    <div class="relative bg-neutral-950 border-2 border-neutral-800 rounded-2xl p-5 sm:p-6 overflow-hidden vhs-flicker shadow-2xl">
-      <img src="${MEDIA_CONFIG.images.killerTape}" alt="KILLER TAPE" class="w-full h-44 object-cover rounded-xl border border-neutral-800 mb-4 opacity-85" />
-      <div class="flex justify-between items-center font-mono-tech text-xs text-neutral-400 mb-4"><span class="text-red-500 font-bold">● REC // DAMAGED TAPE</span><span dir="ltr">FILE: K-11</span></div>
-      <div class="bg-black/70 border border-neutral-800 rounded-xl p-4 space-y-3 text-right">
-        <div class="font-mono-tech text-[11px] text-neutral-500">RECOVERED TIMESTAMPS</div>
-        <div class="font-mono-tech text-center text-lg sm:text-xl text-emerald-400 tracking-wider" dir="ltr">02:14 — 02:17 — 02:23 — 02:35 — 02:59 — ?</div>
-        <p class="text-sm leading-7 text-neutral-200">"لا تبحث عن وقت اختفاء التسجيل… ابحث عن الوقت الذي كان يجب أن يظهر فيه. الفاصل يتضاعف في كل مرة."</p>
-        <p class="text-xs text-red-300">ما التوقيت التالي في التسلسل؟</p>
+    <div class="text-center space-y-2"><div class="font-mono-tech text-xs text-red-500 tracking-[.25em]">CASE FILE 001 · THE LAST TRANSMISSION</div><h2 class="font-mono-tech text-2xl sm:text-3xl font-black">THE LAST SIGNAL</h2><p class="text-sm text-neutral-400">بداية التحقيق — التسجيل الذي لم يكن يفترض أن يصل إليك</p></div>
+    <div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 space-y-4 shadow-2xl">
+      <img src="${MEDIA_CONFIG.images.killerTape}" alt="KILLER TAPE" class="w-full h-44 object-cover rounded-xl border border-neutral-800 opacity-85"/>
+      <div class="flex items-center justify-between font-mono-tech text-xs"><span class="text-red-500 font-bold">INCOMING TRANSMISSION</span><span class="text-neutral-500">SOURCE: KILLER</span></div>
+      <div class="border-r-2 border-red-700 pr-4 text-sm leading-8 text-neutral-200"><p class="font-bold text-red-400 mb-1">KILLER:</p><p>إذا كنت تسمعني الآن، فهذا يعني أن الملف وصل إليك.</p><p>لا تبحث عن الشخص الذي حذف التسجيل. ابحث عن الشخص الذي يعرف محتواه رغم أنه ينكر سماعه.</p><p>تركت لك أربعة أرقام، لكنها ليست كلمة المرور.</p><p>لا تثق بالوقت الذي يظهر على الشاشة… أحيانًا الساعة لا تكذب، لكن من يضبطها يفعل.</p></div>
+      <div class="bg-black/80 border border-neutral-800 rounded-xl p-4 space-y-3">
+        <div class="font-mono-tech text-[10px] text-neutral-500">RECOVERED NOTE // FILE 001-A // RECOVERY: 87%</div>
+        <div class="font-mono-tech text-center text-lg sm:text-xl text-emerald-400 tracking-wider" dir="ltr">02:14 · 02:17 · 02:23 · 02:35 · 02:59 · ??:??</div>
+        <p class="text-sm text-neutral-300">ما التوقيت التالي؟ لا تبحث عن رقم عشوائي؛ راقب المسافة الزمنية بين كل توقيت والذي يليه.</p>
       </div>
-    </div>
-    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 space-y-3">
       <label for="timeAnswer" class="block text-sm text-neutral-300">أدخل التوقيت التالي بصيغة HH:MM</label>
-      <input id="timeAnswer" maxlength="5" placeholder="03:47" class="w-full text-center font-mono-tech text-2xl tracking-widest py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400 focus:outline-none focus:border-emerald-500"/>
-      <p id="timeError" class="hidden text-xs text-red-400">مو هذا التوقيت. راقب الفواصل: 3، 6، 12، 24…</p>
+      <input id="timeAnswer" maxlength="5" placeholder="HH:MM" class="w-full text-center font-mono-tech text-2xl tracking-widest py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400"/>
+      <p id="timeError" class="hidden text-xs text-red-400">PATTERN NOT RECOGNIZED — أنت تقرأ الأرقام منفصلة. راقب العلاقة بين الفواصل.</p>
+      <div class="grid grid-cols-3 gap-2 text-[11px]"><button onclick="hint(1)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 1</button><button onclick="hint(2)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 2</button><button onclick="hint(3)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 3</button></div>
+      <div id="hint-1" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">لا تنظر إلى الساعة كاملة؛ احسب عدد الدقائق بين كل توقيت والذي يليه.</div><div id="hint-2" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">الفواصل هي 3 ثم 6 ثم 12 ثم 24 دقيقة.</div><div id="hint-3" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">الفارق التالي 48 دقيقة. أضف 48 دقيقة إلى 02:59.</div>
       <button type="button" onclick="verifyTimeAnswer()" class="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold">تحليل الشريط</button>
     </div>
   </div>`;
 }
 function verifyTimeAnswer(){
-  const input=document.getElementById('timeAnswer');
-  if(!input)return;
+  const input=document.getElementById('timeAnswer');if(!input)return;
   if(input.value.trim()==='03:47'){
-    addClue('التوقيت المستعاد: 03:47','الفواصل تضاعفت: +3، +6، +12، +24، ثم +48 دقيقة. هذا هو التوقيت الذي حاول أحدهم إخفاءه.');
-    audioCtrl.playEffect('knock');
-    renderStage3();
+    addClue('TIMESTAMP_0347 — التوقيت المستعاد','03:47. الفواصل تضاعفت: +3، +6، +12، +24، ثم +48 دقيقة. سيظهر هذا التوقيت لاحقًا في سجل موقع النسخة الاحتياطية.');
+    audioCtrl.playEffect('knock');renderStage3();
   }else document.getElementById('timeError').classList.remove('hidden');
 }
-
 function renderStage3(){
-  updateProgress(3,'STAGE 03 / 06 — SECOND PATTERN',50,'bg-red-600');
+  updateProgress(2,'STAGE 02 / 06 — THE KILLER ARCHIVE',33);
   mainContainer.innerHTML=`
   <div class="w-full max-w-xl fade-in space-y-5">
-    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
-      <img src="${MEDIA_CONFIG.images.investigationRoom}" alt="ARCHIVE ROOM" class="w-full h-44 object-cover rounded-xl border border-neutral-800 opacity-85"/>
-      <div class="font-mono-tech text-xs text-red-400 font-bold">RECOVERED NOTE // KILLER</div>
-      <h2 class="text-xl font-extrabold">ملاحظة مخبأة داخل الشريط</h2>
-      <p class="text-sm leading-7 text-neutral-300">"التوقيت وحده لا يفتح الأرشيف. هناك رقم آخر تركته خلفي. كل رقم جديد يساوي الرقم السابق مضروبًا في اثنين، ثم أضف واحدًا."</p>
-      <div class="bg-black border border-neutral-800 rounded-xl p-4 text-center font-mono-tech text-2xl text-emerald-400 tracking-widest" dir="ltr">4 — 9 — 19 — 39 — ?</div>
-      <label for="sequenceAnswer" class="block text-sm text-neutral-300">ما الرقم التالي؟</label>
-      <input id="sequenceAnswer" inputmode="numeric" maxlength="3" placeholder="??" class="w-full text-center font-mono-tech text-2xl py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400"/>
-      <p id="sequenceError" class="hidden text-xs text-red-400">راجع القاعدة: اضرب في 2 ثم أضف 1.</p>
-      <button type="button" onclick="verifySequenceAnswer()" class="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold">تأكيد الرقم</button>
+    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="font-mono-tech text-xs text-red-400 font-bold">THE KILLER ARCHIVE // THREE RECOVERED CLIPS</div><h2 class="text-2xl font-black">THE KILLER ARCHIVE</h2>
+      <p class="text-sm text-neutral-300 leading-7">KILLER: أعلم أنك وجدت التوقيت. لكن هل تعلم لماذا تركته؟ استمع إلى التسجيلات الثلاثة. لا تبحث عما يقوله الصوت فقط… ابحث عما يتكرر بينها.</p>
+      <div class="space-y-3"><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">AUDIO 01</div><p class="text-sm text-neutral-200 mt-2">«الملف لم يُحذف، بل نُقل.»</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">AUDIO 02</div><p class="text-sm text-neutral-200 mt-2">«النقل حدث بعد آخر تسجيل.»</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">AUDIO 03</div><p class="text-sm text-neutral-200 mt-2">«آخر تسجيل ليس آخر ملف.»</p></div></div>
+      <div class="bg-black border border-neutral-800 rounded-xl p-4 space-y-3"><div class="font-mono-tech text-[10px] text-neutral-500">ARCHIVE INDEX</div><div class="font-mono-tech text-center text-2xl text-emerald-400" dir="ltr">4 · 9 · 19 · 39 · ?</div><p class="text-sm text-neutral-300">ما الرقم الخامس؟ أدخل الرقم الذي يكمل قاعدة الفهرسة.</p><input id="sequenceAnswer" inputmode="numeric" maxlength="3" placeholder="?" class="w-full text-center font-mono-tech text-2xl py-3 rounded-xl bg-neutral-950 border border-neutral-700 text-emerald-400"/><p id="sequenceError" class="hidden text-xs text-red-400">INDEX MISMATCH — راجع العلاقة بين كل رقم والرقم الذي يليه.</p></div>
+      <div class="grid grid-cols-3 gap-2 text-[11px]"><button onclick="hint(4)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 1</button><button onclick="hint(5)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 2</button><button onclick="hint(6)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 3</button></div>
+      <div id="hint-4" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">قارن كل رقم بالذي قبله، لا تجمع الأرقام.</div><div id="hint-5" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">كل رقم جديد ينتج من ضرب السابق في اثنين ثم إضافة واحد.</div><div id="hint-6" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">39 × 2 + 1 = 79.</div>
+      <button type="button" onclick="verifySequenceAnswer()" class="w-full py-3 rounded-xl bg-red-700 text-white font-bold">تأكيد الرقم</button>
     </div>
   </div>`;
 }
 function verifySequenceAnswer(){
-  const input=document.getElementById('sequenceAnswer');
-  if(input&&input.value.trim()==='79'){
-    addClue('المفتاح الرقمي: 79','4 × 2 + 1 = 9، ثم 19، ثم 39، ثم 79. هذا هو أول جزء من رمز الأرشيف.');
-    audioCtrl.playEffect('impact');
-    renderStage4();
+  const input=document.getElementById('sequenceAnswer');if(input&&input.value.trim()==='79'){
+    addClue('ARCHIVE_KEY_79 — المفتاح الأول','4 × 2 + 1 = 9، ثم 19، ثم 39، ثم 79. المفتاح صحيح، لكنه لا يفتح الأرشيف وحده.');audioCtrl.playEffect('impact');renderStage4();
   }else if(document.getElementById('sequenceError'))document.getElementById('sequenceError').classList.remove('hidden');
 }
-
 function renderStage4(){
-  updateProgress(4,'STAGE 04 / 06 — VLADIMIR INTERCEPT',66,'bg-emerald-600');
-  addClue('اعتراض فلاديمير: 23:47','الوقت المتبقي حتى منتصف الليل هو 13 دقيقة. احتفظ بالرقم كما هو.');
+  updateProgress(3,'STAGE 03 / 06 — VLADIMIR INTERCEPTION',50,'bg-emerald-600');
   mainContainer.innerHTML=`
-  <div class="w-full max-w-xl fade-in space-y-5">
-    <div class="bg-[#04140b] border-2 border-emerald-800/70 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
-      <img src="${MEDIA_CONFIG.images.vladimirOffice}" alt="VLADIMIR OFFICE" class="w-full h-44 object-cover rounded-xl border border-emerald-900/60 opacity-85"/>
-      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3 gap-2">
-        <div><div class="font-mono-tech text-xs text-emerald-400 font-bold">OFFICIAL TRANSMISSION // 23:47</div><h2 class="font-mono-tech text-lg font-extrabold text-white">VLADIMIR — SWAT COMMAND</h2></div>
-        <span class="px-2 py-1 rounded bg-red-950 border border-red-700 text-red-400 font-mono-tech text-[10px]">PRIORITY HIGH</span>
-      </div>
-      <div class="space-y-3 text-sm text-emerald-100 leading-relaxed">
-        <p>"هنا فلاديمير. أوقف التحقيق فورًا. التسجيل الذي تبحث عنه لا يخصك."</p>
-        <p class="text-emerald-300 font-semibold">"لكن إن كنت مصرًّا… انظر إلى وقت الاعتراض: 23:47. الرقم الأخير هو عدد الدقائق المتبقية حتى منتصف الليل."</p>
-        <p class="text-xs text-neutral-400">ملاحظة: لا تضرب الرقم ولا تطرح منه. احتفظ بعدد الدقائق كما هو.</p>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-        <button type="button" onclick="handleVladimirChoice('handover')" class="p-3.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700 text-emerald-100 font-semibold text-sm">تسليم الملف لفلاديمير</button>
-        <button type="button" onclick="handleVladimirChoice('refuse')" class="p-3.5 rounded-xl bg-red-950 hover:bg-red-900 border border-red-700 text-red-100 font-semibold text-sm">رفض الأمر ومواصلة التحقيق</button>
-      </div>
-    </div>
-  </div>`;
+  <div class="w-full max-w-xl fade-in space-y-5"><div class="bg-[#04140b] border-2 border-emerald-800/70 rounded-2xl p-5 shadow-2xl space-y-4">
+    <img src="${MEDIA_CONFIG.images.vladimirOffice}" alt="VLADIMIR OFFICE" class="w-full h-44 object-cover rounded-xl border border-emerald-900/60 opacity-85"/>
+    <div class="font-mono-tech text-xs text-emerald-400">LIVE INTERCEPT // VLADIMIR</div><h2 class="font-mono-tech text-xl font-black">VLADIMIR — THE COMMANDER</h2>
+    <div class="text-sm leading-8 text-emerald-100"><p class="font-bold">VLADIMIR:</p><p>هنا القائد فلاديمير. أوقف التحقيق فورًا. أنت لا تعرف ما الذي تحاول فتحه.</p><p>آخر شخص فتح الملف اختفى من النظام… ولن أسمح بتكرار ذلك.</p><p>أنا لم أحذف التسجيل. كنت أحاول منع تشغيل نسخة مزيفة منه. إذا كنت تظن أنني أخفي الحقيقة، فابدأ بسجل الاعتراض، لا بما يقوله الآخرون عني.</p></div>
+    <p class="text-xs text-neutral-400">اختر ردك. القرار يغيّر الرسالة التي ستصلك، لكنه لن يحرمك من أي دليل أساسي.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button onclick="handleVladimirChoice('handover')" class="p-3 rounded-xl bg-emerald-950 border border-emerald-700 text-emerald-100">تسليم الملف إلى فلاديمير</button><button onclick="handleVladimirChoice('refuse')" class="p-3 rounded-xl bg-red-950 border border-red-700 text-red-100">رفض الأمر ومواصلة التحقيق</button></div>
+  </div></div>`;
 }
 function applyChoiceNotification(choice){
   const cfg=NOTICES[choice]||NOTICES.refuse;
   document.getElementById('choiceNotificationBanner').className=`w-full rounded-xl px-4 py-3 border text-right shadow-2xl ${cfg.style}`;
-  document.getElementById('choiceNotifTag').textContent=cfg.tag;
-  document.getElementById('choiceNotifSource').textContent=cfg.source;
-  document.getElementById('choiceNotifTitle').textContent=cfg.title;
-  document.getElementById('choiceNotifText').textContent=cfg.text;
+  document.getElementById('choiceNotifTag').textContent=cfg.tag;document.getElementById('choiceNotifSource').textContent=cfg.source;document.getElementById('choiceNotifTitle').textContent=cfg.title;document.getElementById('choiceNotifText').textContent=cfg.text;
 }
 function handleVladimirChoice(choice){
   state.vladimirChoice=choice;
-  addClue('قرارك أمام فلاديمير',choice==='handover'?'سلّمت الملف. لكن نسخة احتياطية مجهولة ما زالت مفتوحة.':'رفضت الأمر. تم رصد محاولة اتصال من الأرشيف الخاص.');
-  triggerHorror(choice,()=>renderStage5());
+  addClue('قرار المحقق أمام فلاديمير',choice==='handover'?'سلّمت الملف. رغم ذلك استمر النظام باستقبال إشارة من الأرشيف الخاص.':'رفضت الأمر. فُتح سجل الاعتراض، وظهرت إشارة من الأرشيف الخاص.');
+  triggerHorror(choice,()=>renderVladimirLog());
 }
-function triggerHorror(choice='refuse',onDone=()=>renderStage5()){
-  const modal=document.getElementById('horrorInterludeModal');
-  const staticLayer=document.getElementById('staticLayer');
-  const videoLayer=document.getElementById('horrorVideoLayer');
-  const video=document.getElementById('horrorInterludeVideo');
-  applyChoiceNotification(choice);
-  modal.classList.remove('hidden');staticLayer.classList.remove('hidden');videoLayer.classList.add('hidden');
-  audioCtrl.playStaticNoise(1100);
+function renderVladimirLog(){
+  mainContainer.innerHTML=`<div class="w-full max-w-xl fade-in space-y-5"><div class="bg-neutral-950 border border-emerald-900/70 rounded-2xl p-5 space-y-4"><div class="font-mono-tech text-xs text-emerald-400">SECURITY LOG // RECOVERED</div><h2 class="text-xl font-black">سجل الاعتراض</h2><div class="bg-black rounded-xl p-4 font-mono-tech text-sm leading-8 text-emerald-300" dir="ltr">23:47 — VLADIMIR COMMAND<br/>23:48 — ARCHIVE LOCKED<br/>23:52 — UNAUTHORIZED TRANSFER<br/>00:00 — SYSTEM RESET</div><p class="text-sm leading-7 text-neutral-300">التوقيت 23:47 هو وقت اعتراض فلاديمير، وليس وقت نقل الملف. احسب عدد الدقائق المتبقية حتى منتصف الليل. لا تخلط بين وقت الاعتراض ووقت القفل.</p><label for="minuteAnswer" class="text-sm text-neutral-300 block">كم دقيقة تفصل 23:47 عن منتصف الليل؟</label><input id="minuteAnswer" inputmode="numeric" maxlength="2" placeholder="00" class="w-full text-center font-mono-tech text-2xl py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400"/><p id="minuteError" class="hidden text-xs text-red-400">TIME KEY INVALID — 23:47 ليس منتصف الليل. احسب الدقائق المتبقية.</p><div class="grid grid-cols-3 gap-2 text-[11px]"><button onclick="hint(7)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 1</button><button onclick="hint(8)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 2</button><button onclick="hint(9)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 3</button></div><div id="hint-7" class="hidden text-xs text-emerald-300 p-3 bg-emerald-950/30 rounded-lg">من 23:47 إلى 00:00، كم دقيقة بقيت في الساعة؟</div><div id="hint-8" class="hidden text-xs text-emerald-300 p-3 bg-emerald-950/30 rounded-lg">من 23:47 إلى 23:60.</div><div id="hint-9" class="hidden text-xs text-emerald-300 p-3 bg-emerald-950/30 rounded-lg">60 − 47 = 13 دقيقة.</div><button onclick="verifyMinuteAnswer()" class="w-full py-3 rounded-xl bg-emerald-800 text-white font-bold">تأكيد سجل فلاديمير</button></div></div>`;
+}
+function verifyMinuteAnswer(){const input=document.getElementById('minuteAnswer');if(input&&input.value.trim()==='13'){addClue('VLADIMIR_LOG_13 — المفتاح الثاني','23:47 يفصلها عن منتصف الليل 13 دقيقة. هذا هو المفتاح الثاني، لكنه لا يثبت أن فلاديمير نقل الملف.');renderStage5();}else if(document.getElementById('minuteError'))document.getElementById('minuteError').classList.remove('hidden');}
+function triggerHorror(choice='refuse',onDone=()=>renderVladimirLog()){
+  state.horrorDone=onDone;
+  const modal=document.getElementById('horrorInterludeModal'),staticLayer=document.getElementById('staticLayer'),videoLayer=document.getElementById('horrorVideoLayer'),video=document.getElementById('horrorInterludeVideo');
+  applyChoiceNotification(choice);modal.classList.remove('hidden');staticLayer.classList.remove('hidden');videoLayer.classList.add('hidden');audioCtrl.playStaticNoise(1100);
   if(state.horrorTimer)clearTimeout(state.horrorTimer);
-  state.horrorTimer=setTimeout(()=>{
-    audioCtrl.stopStaticNoise();staticLayer.classList.add('hidden');videoLayer.classList.remove('hidden');
-    audioCtrl.playNotificationChime(choice);
-    video.currentTime=0;video.muted=audioCtrl.isMuted;
-    let finished=false;
-    const done=()=>{if(finished)return;finished=true;video.removeEventListener('ended',done);video.removeEventListener('error',done);finishHorrorInterlude(onDone);};
-    video.addEventListener('ended',done);video.addEventListener('error',done);
-    video.play().catch(()=>{state.horrorTimer=setTimeout(done,2200);});
-    state.horrorTimer=setTimeout(done,30000);
-  },1100);
+  state.horrorTimer=setTimeout(()=>{audioCtrl.stopStaticNoise();staticLayer.classList.add('hidden');videoLayer.classList.remove('hidden');video.currentTime=0;video.muted=audioCtrl.isMuted;let finished=false;const done=()=>{if(finished)return;finished=true;video.removeEventListener('ended',done);video.removeEventListener('error',done);finishHorrorInterlude(onDone);};video.addEventListener('ended',done);video.addEventListener('error',done);video.play().catch(()=>{state.horrorTimer=setTimeout(done,2200);});state.horrorTimer=setTimeout(done,30000);},1100);
 }
-function finishHorrorInterlude(onDone){
-  if(state.horrorTimer){clearTimeout(state.horrorTimer);state.horrorTimer=null;}
-  const modal=document.getElementById('horrorInterludeModal'),video=document.getElementById('horrorInterludeVideo');
-  try{video.pause();video.currentTime=0;}catch(e){}
-  audioCtrl.stopStaticNoise();modal.classList.add('hidden');
-  if(typeof onDone==='function')onDone();
-}
-
+function finishHorrorInterlude(onDone){if(state.horrorTimer){clearTimeout(state.horrorTimer);state.horrorTimer=null;}const modal=document.getElementById('horrorInterludeModal'),video=document.getElementById('horrorInterludeVideo');try{video.pause();video.currentTime=0;}catch(e){}audioCtrl.stopStaticNoise();modal.classList.add('hidden');const next=typeof onDone==='function'?onDone:state.horrorDone;state.horrorDone=null;if(typeof next==='function')next();}
 function renderStage5(){
-  updateProgress(5,'STAGE 05 / 06 — THE PRIVATE ARCHIVE',83,'bg-red-600');
-  audioCtrl.playEffect('impact');
-  mainContainer.innerHTML=`
-  <div class="w-full max-w-xl fade-in space-y-5">
-    <div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
-      <div class="text-center space-y-2">
-        <div class="font-mono-tech text-xs text-red-500 font-bold tracking-widest glitch-text">ENCRYPTED ARCHIVE // ACCESS REQUIRED</div>
-        <h2 class="font-mono-tech text-2xl font-extrabold text-white">11_MINUTES_MISSING</h2>
-        <p class="text-sm text-neutral-400">اجمع المفتاحين لفتح النسخة الخاصة.</p>
-      </div>
-      <img src="${MEDIA_CONFIG.images.investigationRoom}" alt="PRIVATE ARCHIVE" class="w-full h-36 object-cover rounded-xl border border-neutral-800 opacity-75"/>
-      <div class="grid grid-cols-2 gap-3 text-center">
-        <div class="bg-black border border-neutral-800 rounded-xl p-3"><div class="text-[10px] text-neutral-500 font-mono-tech">KILLER KEY</div><div class="text-2xl text-emerald-400 font-mono-tech font-bold">79</div></div>
-        <div class="bg-black border border-neutral-800 rounded-xl p-3"><div class="text-[10px] text-neutral-500 font-mono-tech">VLADIMIR KEY</div><div class="text-2xl text-emerald-400 font-mono-tech font-bold">13</div></div>
-      </div>
-      <label for="codeInput" class="block text-sm text-neutral-300 text-center">أدخل الرمز المكوّن من أربعة أرقام</label>
-      <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="----" class="w-full text-center font-mono-tech text-3xl tracking-[.5em] py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400 focus:outline-none focus:border-emerald-500"/>
-      <p id="codeError" class="hidden text-xs text-red-400 text-center">فشل فك التشفير. راجع المفتاحين في ملف الأدلة.</p>
-      <div class="flex gap-2"><button type="button" onclick="verifySecretCode()" class="flex-1 py-3.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold">فتح الأرشيف</button><button type="button" onclick="showCodeHint()" class="px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-700 text-neutral-300 text-xs">تلميح</button></div>
-      <div id="codeHint" class="hidden text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-900 rounded-lg p-3 text-center">ضع رقم كيلر أولًا، ثم عدد الدقائق المتبقية من توقيت فلاديمير.</div>
-    </div>
-  </div>`;
+  updateProgress(4,'STAGE 04 / 06 — THE ENCRYPTED ROOM',66,'bg-red-600');
+  mainContainer.innerHTML=`<div class="w-full max-w-xl fade-in space-y-5"><div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 space-y-4"><div class="font-mono-tech text-xs text-red-400">FILE: LAST_TRANSMISSION // ENCRYPTED</div><h2 class="font-mono-tech text-2xl font-black">THE ENCRYPTED ROOM</h2><p class="text-sm text-neutral-300 leading-7">وصلت إلى غرفة التشفير. المفتاحان اللذان جمعتهما ليسا رقمين منفصلين عن القضية؛ إنهما الجزآن المطلوبان لفتح سجل التدقيق النهائي.</p><img src="${MEDIA_CONFIG.images.investigationRoom}" alt="ENCRYPTED ARCHIVE" class="w-full h-36 object-cover rounded-xl border border-neutral-800"/><div class="grid grid-cols-2 gap-3 text-center"><div class="bg-black border border-neutral-800 rounded-xl p-3"><div class="text-[10px] text-neutral-500 font-mono-tech">ARCHIVE KEY</div><div class="text-2xl text-emerald-400 font-mono-tech font-bold">79</div></div><div class="bg-black border border-neutral-800 rounded-xl p-3"><div class="text-[10px] text-neutral-500 font-mono-tech">TIME KEY</div><div class="text-2xl text-emerald-400 font-mono-tech font-bold">13</div></div></div><label for="codeInput" class="block text-sm text-neutral-300">ادمج المفتاحين بالترتيب، ولا تجمعهما حسابيًا</label><input id="codeInput" inputmode="numeric" maxlength="4" placeholder="----" class="w-full text-center font-mono-tech text-3xl tracking-[.5em] py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400"/><p id="codeError" class="hidden text-xs text-red-400">ACCESS DENIED — المفتاحان صحيحان، لكن ترتيب دمجهما غير صحيح.</p><button onclick="verifySecretCode()" class="w-full py-3.5 rounded-xl bg-red-700 text-white font-bold">فك التشفير</button><button onclick="showCodeHint()" class="w-full py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-300 text-xs">طلب تلميح</button><p id="codeHint" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">ضع 79 أولًا، ثم 13. الناتج أربعة أرقام: 7913.</p></div></div>`;
 }
 function showCodeHint(){document.getElementById('codeHint').classList.remove('hidden');}
-function verifySecretCode(){
-  const input=document.getElementById('codeInput');
-  if(!input)return;
-  if(input.value.trim()===state.secretCode){
-    addClue('تم فتح الأرشيف الخاص','الرمز 7913 صحيح. لم يتم حذف الدقائق الإحدى عشرة… بل نُقلت إلى مجلد خاص.');
-    runStaticBurst(1300,'PRIVATE ARCHIVE // DECRYPTED',()=>renderReveal());
-  }else{
-    document.getElementById('codeError').classList.remove('hidden');
-    triggerHorror('wrongCode',()=>{const el=document.getElementById('codeInput');if(el)el.value='';});
-  }
+function verifySecretCode(){const input=document.getElementById('codeInput');if(!input)return;if(input.value.trim()===state.secretCode){addClue('ACCESS GRANTED — سجل التدقيق','7913 فتح الملف. ظهرت سجلات الدخول الثلاثة وسجل مصدر عملية النقل.');runStaticBurst(1100,'ACCESS GRANTED // AUDIT LOG RECOVERED',()=>renderStage6());}else{document.getElementById('codeError').classList.remove('hidden');audioCtrl.playEffect('impact');}}
+function renderStage6(){
+  updateProgress(5,'STAGE 05 / 06 — THE THREE SUSPECTS',83,'bg-red-600');
+  mainContainer.innerHTML=`<div class="w-full max-w-2xl fade-in space-y-5"><div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 sm:p-6 space-y-5"><div class="text-center"><div class="font-mono-tech text-xs text-red-400 tracking-widest">THREE SUSPECTS · ONE TRANSFER</div><h2 class="font-mono-tech text-2xl font-black mt-2">THE THREE SUSPECTS</h2><p class="text-sm text-neutral-400 mt-2">ثلاثة أشخاص. ثلاثة سجلات. عملية نقل واحدة. واحد منهم يخفي شيئًا، لكن الكذبة ليست في المكان الذي تتوقعه.</p></div>
+  <div class="space-y-3 text-sm"><div class="bg-black border border-emerald-900/60 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-emerald-400">RECOVERY LOCATION — TIMESTAMP LINK</div><p class="font-mono-tech text-neutral-200 mt-2" dir="ltr">03:47 → RACK 03 / BOX 47</p><p class="text-neutral-400 text-xs mt-2">التوقيت الذي استخرجته في بداية القضية لم يكن وقتًا فقط؛ إنه عنوان الرف والصندوق اللذين احتُفظت فيهما النسخة الاحتياطية.</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">ACCESS AUDIT — FINAL</div><p class="font-mono-tech text-neutral-200 leading-7 mt-2" dir="ltr">23:51 — KILLER / STUDIO<br/>23:52 — VLADIMIR / SECURITY<br/>23:52 — ARCHIVIST / A-03<br/>FILE TRANSFER: 23:52:08<br/>SOURCE: ARCHIVE TERMINAL A-03</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">EVIDENCE A — ACCESS LOG</div><p class="font-mono-tech text-neutral-200 leading-7 mt-2" dir="ltr">KILLER: STUDIO<br/>VLADIMIR: SECURITY<br/>ARCHIVIST: A-03</p><p class="text-neutral-400 text-xs mt-2">كل شخص دخل من موقع مختلف.</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">EVIDENCE B — SYSTEM REPORT</div><p class="font-mono-tech text-neutral-200 leading-7 mt-2" dir="ltr">TRANSFER ORIGIN: A-03<br/>AUTHORIZATION: ARCHIVIST<br/>TIME: 23:52:08</p><p class="text-neutral-400 text-xs mt-2">مصدر عملية النقل هو محطة A-03.</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">EVIDENCE C — WRITTEN NOTE</div><p class="text-neutral-200 leading-7 mt-2">«لم أسمع التسجيل الأخير. لكن أتمنى أن تبقى العبارة الأخيرة محفوظة: لا تطفئ الضوء قبل أن يعود الجميع».</p><p class="text-neutral-400 text-xs mt-2">هذه العبارة لا تظهر في أي تسجيل متاح حتى الآن.</p></div><div class="bg-black border border-neutral-800 rounded-xl p-4"><div class="font-mono-tech text-[10px] text-red-400">EVIDENCE D — RECOVERY REPORT</div><p class="font-mono-tech text-neutral-200 leading-7 mt-2" dir="ltr">ORIGINAL FILE: EXISTS<br/>PUBLIC COPY: MODIFIED<br/>PRIVATE BACKUP: LOCKED</p><p class="text-neutral-400 text-xs mt-2">النسخة الأصلية ما زالت موجودة في نسخة احتياطية محمية.</p></div></div>
+  <p class="text-sm text-neutral-300 leading-7">لا تتهم أحدًا لمجرد أن اسمه ظهر في السجل. قارن محطة النقل بالملاحظة المكتوبة. يمكنك الآن إثبات هوية من نفّذ النقل، لكن الدافع سيبقى مجهولًا حتى تفتح النسخة الاحتياطية.</p>
+  <div class="space-y-3"><label class="block text-sm text-neutral-300" for="suspectAnswer">1. من نفّذ عملية النقل؟</label><input id="suspectAnswer" placeholder="اكتب اسم المشتبه به بالإنجليزية" class="w-full p-3 rounded-xl bg-black border border-neutral-700 text-white"/><p id="suspectError" class="hidden text-xs text-red-400">فرضيتك لا تتوافق مع سجل محطة النقل. ارجع إلى Evidence A وB.</p><label class="block text-sm text-neutral-300" for="proofAnswer">2. ما الدليل الذي يثبت أنه عرف محتوى التسجيل الأخير؟</label><input id="proofAnswer" placeholder="ما التناقض الموجود في الملاحظة؟" class="w-full p-3 rounded-xl bg-black border border-neutral-700 text-white"/><p id="proofError" class="hidden text-xs text-red-400">لا يكفي أنه كتب ملاحظة. ما الشيء الذي لا يمكن معرفته إلا من التسجيل المفقود؟</p><div class="bg-red-950/20 border border-red-900/50 rounded-xl p-3 text-xs text-neutral-300">السؤال الأخير مؤجل: سجل النسخة الاحتياطية لم يُفتح بعد. يمكنك الآن تحديد من نفّذ النقل وكيف انكشف، أما الدافع فلن يُحسم إلا بعد فحص النسخة الأصلية.</div></div>
+  <div class="grid grid-cols-3 gap-2 text-[11px]"><button onclick="hint(10)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 1</button><button onclick="hint(11)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 2</button><button onclick="hint(12)" class="p-2 rounded-lg bg-neutral-900 border border-neutral-700">تلميح 3</button></div><div id="hint-10" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">ابدأ بمصدر عملية النقل: أي محطة تحمل الرمز A-03؟</div><div id="hint-11" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">الملاحظة تقول إنه لم يسمع التسجيل، لكنها تحتوي على جملة لا تظهر إلا في التسجيل الأخير.</div><div id="hint-12" class="hidden text-xs text-emerald-300 bg-emerald-950/30 p-3 rounded-lg">وجود النسخة الأصلية في الأرشيف الخاص يعني أن النقل لم يكن إتلافًا للملف.</div>
+  <button onclick="verifySuspectTheory()" class="w-full py-3.5 rounded-xl bg-red-700 text-white font-bold">اعتماد الاستنتاج</button></div></div>`;
+}
+function verifySuspectTheory(){
+  const suspect=(document.getElementById('suspectAnswer')?.value||'').trim().toLowerCase();
+  const proof=(document.getElementById('proofAnswer')?.value||'').trim().toLowerCase();
+  const suspectOK=['archivist','the archivist','أمين الأرشيف','الارشيف','الأرشيف'].includes(suspect);
+  const proofOK=['العبارة','الجملة','التسجيل','العبارة السرية','الجملة السرية','secret phrase','the phrase','phrase','التسجيل المحذوف','محتوى التسجيل'].some(x=>proof.includes(x));
+  document.getElementById('suspectError').classList.toggle('hidden',suspectOK);
+  document.getElementById('proofError').classList.toggle('hidden',proofOK);
+  if(suspectOK&&proofOK){addClue('ARCHIVIST_IDENTIFIED — الاستنتاج الأولي','أمين الأرشيف نفّذ النقل. انكشف لأنه كتب عبارة من التسجيل الذي ادعى أنه لم يسمعه. بقي الدافع غير محسوم حتى فتح النسخة الاحتياطية.');runStaticBurst(1200,'IDENTITY MATCH // ARCHIVIST',()=>renderReveal());}
 }
 function runStaticBurst(duration,label,onDone){
   const modal=document.getElementById('finaleStaticModal'),txt=document.getElementById('finaleStaticLabel');
@@ -468,61 +423,18 @@ function runStaticBurst(duration,label,onDone){
 }
 
 function renderReveal(){
-  updateProgress(6,'STAGE 06 / 06 — THE TRUTH',100,'bg-white');
-  audioCtrl.stopRandomEffects();audioCtrl.playEffect('impact');
-  document.getElementById('scanlineOverlay').classList.add('opacity-0');
-  document.getElementById('statusDot').className='w-2.5 h-2.5 rounded-full bg-white';
-  mainContainer.innerHTML=`
-  <div class="w-full max-w-2xl fade-in text-center space-y-5 pb-8">
-    <div class="font-mono-tech text-xs text-red-500 font-bold tracking-widest glitch-text">SYSTEM OVERRIDE // ARCHIVIST IDENTIFIED</div>
-    <div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5">
-      <div class="space-y-2">
-        <p class="font-mono-tech text-xs text-neutral-500">THREE SUSPECTS. ONE SECRET.</p>
-        <h2 class="font-mono-tech text-2xl sm:text-3xl font-black text-white">THE ARCHIVIST.</h2>
-        <p class="text-lg font-bold text-red-400">أمين الأرشيف هو من أخفى الدقائق الإحدى عشرة.</p>
-      </div>
-      <div class="text-right space-y-3 text-sm leading-7 text-neutral-300">
-        <p>كيلر ترك لك نمط الأرقام. وفلاديمير حاول إيقاف وصولك إلى الملف. لكن لم يكن أيٌّ منهما هو من حذف التسجيل.</p>
-        <p>أمين الأرشيف نقل الدقائق الإحدى عشرة إلى مجلد خاص. لم يكن يحاول إتلاف الدليل… كان يحاول حماية رسالة شخصية صغيرة، رسالة لم يرد لها أن تضيع وسط ضجيج ليلة المليون.</p>
-      </div>
-      <div class="bg-black border border-neutral-800 rounded-xl p-4 space-y-2">
-        <div class="font-mono-tech text-[10px] text-neutral-500">RECOVERED PERSONAL MESSAGE</div>
-        <div class="font-mono-tech text-xl sm:text-2xl font-extrabold text-emerald-400 tracking-wider" dir="ltr">KEEP THE LIGHT ON</div>
-        <p class="text-xs text-neutral-400">خلّ النور شغّال… لا تطفّي أثر اللحظات الحلوة.</p>
-      </div>
-      <p class="text-xs text-neutral-500">الرسالة لم تكن شفرة تهديد. كانت تذكارًا أراد صاحبه أن يبقى.</p>
-    </div>
-    <button type="button" onclick="showCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-bold">إغلاق القضية والاحتفال بالمليون</button>
-  </div>`;
+  updateProgress(6,'STAGE 06 / 06 — THE LAST TRANSMISSION',100,'bg-white');audioCtrl.stopRandomEffects();audioCtrl.playEffect('impact');document.getElementById('scanlineOverlay').classList.add('opacity-0');document.getElementById('statusDot').className='w-2.5 h-2.5 rounded-full bg-white';
+  mainContainer.innerHTML=`<div class="w-full max-w-2xl fade-in space-y-5 pb-8"><div class="text-center space-y-2"><div class="font-mono-tech text-xs text-emerald-400 tracking-widest">PRIVATE BACKUP LOCATED</div><h2 class="font-mono-tech text-2xl sm:text-3xl font-black">THE LAST TRANSMISSION</h2><p class="text-sm text-neutral-400">لم تكن هذه نهاية التحقيق. كانت بداية فهمه.</p></div><div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 space-y-4"><p class="text-sm leading-8 text-neutral-200"><span class="font-bold text-emerald-400">ARCHIVIST:</span><br/>كنت أعلم أنك ستصل إلى هنا. لم أحذف التسجيل. نقلته إلى مكان لا يستطيع أحد تعديله. هناك شيء واحد فقط لم أستطع فعله… لم أستطع أن أقرر متى يستحق العالم سماعه.</p><div class="bg-black border border-emerald-900/60 rounded-xl p-4 space-y-3"><div class="font-mono-tech text-[10px] text-emerald-400">PRIVATE ARCHIVE // FINAL VERIFICATION</div><p class="text-sm text-neutral-300">قبل استعادة التسجيل، تحقّق من الدافع. النسخة الأصلية موجودة في الصندوق 47، ولم تُدمّر.</p><p class="text-sm text-neutral-300">هل كان أمين الأرشيف يحاول تدمير الملف أم حمايته؟</p><input id="motiveAnswer" placeholder="اكتب: حماية أو تدمير" class="w-full p-3 rounded-xl bg-neutral-950 border border-neutral-700 text-center text-white"/><p id="motiveError" class="hidden text-xs text-red-400">النسخة الأصلية ما زالت موجودة ومحفوظة في الأرشيف الخاص. أعد قراءة تقرير الاستعادة.</p><button onclick="verifyMotive()" class="w-full py-3 rounded-xl bg-neutral-800 text-white font-bold">تأكيد الدافع</button><div id="phrasePanel" class="hidden border-t border-neutral-800 pt-4 space-y-3"><div class="font-mono-tech text-[10px] text-emerald-400">RECOVERY PHRASE REQUIRED</div><p class="text-sm text-neutral-300">THE LAST SENTENCE WAS NEVER A PASSWORD. IT WAS A PROMISE.</p><p class="text-xs text-neutral-500">ارجع إلى الملاحظة التي وجدتها. ما العبارة التي كان يريد أمين الأرشيف أن تبقى محفوظة؟</p><input id="finalPhrase" placeholder="اكتب عبارة الاستعادة" class="w-full p-3 rounded-xl bg-neutral-950 border border-neutral-700 text-center font-mono-tech text-lg text-emerald-300"/><p id="phraseError" class="hidden text-xs text-red-400">RECOVERY PHRASE NOT RECOGNIZED — ارجع إلى العبارة المكتوبة في ملاحظة أمين الأرشيف.</p><button onclick="verifyFinalPhrase()" class="w-full py-3 rounded-xl bg-emerald-800 text-white font-bold">استعادة النسخة الأصلية</button></div></div></div></div>`;
 }
-
-function showCelebration(){
-  runStaticBurst(850,'CASE CLOSED // 1,000,000',()=>renderCelebration());
+function verifyMotive(){const value=(document.getElementById('motiveAnswer')?.value||'').trim().toLowerCase();if(['حماية','يحمي','حمايته','protect','protecting','حفظ','يحفظ'].some(x=>value.includes(x))){addClue('الدافع المؤكد — الحماية','النسخة الأصلية موجودة في النسخة الاحتياطية الخاصة. أمين الأرشيف نقلها لحمايتها من التعديل، لا لتدميرها.');document.getElementById('motiveError').classList.add('hidden');document.getElementById('phrasePanel').classList.remove('hidden');}else document.getElementById('motiveError').classList.remove('hidden');}
+function verifyFinalPhrase(){const value=(document.getElementById('finalPhrase')?.value||'').trim().toUpperCase().replace(/[.!؟،]/g,'').replace(/\s+/g,' ');if(value==='KEEP THE LIGHT ON'||value==='لا تطفئ الضوء قبل أن يعود الجميع'){addClue('KEEP THE LIGHT ON — استعادة النسخة','تم إدخال عبارة الاستعادة الصحيحة. عادت النسخة الأصلية، واتضح أن أمين الأرشيف كان يحمي الرسالة لا يخفي جريمة.');runStaticBurst(1600,'ORIGINAL TRANSMISSION RESTORED',()=>renderEmotionalEnding());}else document.getElementById('phraseError').classList.remove('hidden');}
+function renderEmotionalEnding(){
+  audioCtrl.stopAll();document.getElementById('scanlineOverlay').classList.add('opacity-0');mainContainer.innerHTML=`<div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8"><div class="font-mono-tech text-xs text-emerald-400 tracking-[.25em]">ORIGINAL FILE RESTORED</div><div class="bg-black border border-neutral-800 rounded-2xl p-5 space-y-5"><div class="font-mono-tech text-xs text-neutral-500">LAST TRANSMISSION // ORIGINAL RECORDING</div><p class="text-sm sm:text-base leading-9 text-neutral-200 text-right">إذا كنت تسمع هذا الآن… فهذا يعني أن أحدًا لم يستسلم قبل الوصول إلى الحقيقة.<br/><br/>ربما ظننت أن هذه القضية عن شخص سرق ملفًا، أو عن شخص حاول إخفاء الحقيقة. لكنها لم تكن كذلك.<br/><br/>كانت عن رحلة طويلة… عن أشخاص بدأوا من الصفر، وعن أشخاص آمنوا بشيء قبل أن يصبح حقيقة. وعن لحظات كثيرة لم تكن الكاميرا تسجلها.<br/><br/>إحدى عشرة دقيقة لم أحذفها لأنني أخاف منها… بل لأنني لم أرد أن تتحول إلى مجرد ملف آخر في الأرشيف. أردت أن تبقى ذكرى.</p><div class="border-t border-neutral-800 pt-5 space-y-4 text-right"><p class="font-bold text-white">إلى الشخص الذي وصل إلى المليون…</p><p class="text-sm sm:text-base leading-9 text-neutral-200">ربما ترى أمامك رقمًا واحدًا الآن. مليون متابع. لكن خلف هذا الرقم، هناك أشخاص انتظروا، وضحكوا، وشجعوا، وعادوا في كل مرة.<br/><br/>وهناك أشخاص كانوا جزءًا من الرحلة حتى عندما لم يكن أحد يراهم.<br/><br/>هذا الإنجاز ليس رقمًا فقط. إنه ألف ليلة من المحاولة، وآلاف اللحظات التي صنعت قصة تستحق أن تُروى.<br/><br/>هذه ليست نهاية الرحلة. هذه أول صفحة من شيء أكبر.</p><p class="text-center text-lg sm:text-xl font-black text-white leading-relaxed">لم تكن القضية عن المليون…<br/>بل عن كل من كان جزءًا من الوصول إليه.</p></div></div><button onclick="showCelebration()" class="w-full py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-bold">إغلاق القضية</button></div>`;
 }
+function showCelebration(){runStaticBurst(850,'CASE CLOSED // 1,000,000',()=>renderCelebration());}
 function renderCelebration(){
-  audioCtrl.stopAll();
-  document.body.style.backgroundColor='#050505';
-  document.getElementById('scanlineOverlay').classList.add('opacity-0');
-  mainContainer.innerHTML=`
-  <div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8">
-    <div class="inline-block px-4 py-1.5 rounded-full bg-neutral-900 border border-white/40 text-white font-mono-tech text-xs font-bold tracking-widest">CASE CLOSED — 1,000,000 FOLLOWERS</div>
-    <div class="py-2"><div id="millionCounter" class="font-mono-tech text-5xl sm:text-7xl font-black text-white">0</div><p class="text-white text-xs font-mono-tech mt-1">KICK FOLLOWERS MILESTONE</p></div>
-    <div class="bg-neutral-950 border border-white/20 rounded-2xl overflow-hidden shadow-2xl"><img src="${MEDIA_CONFIG.images.celebration}" alt="ONE MILLION CELEBRATION" class="w-full aspect-video object-cover bg-black"/></div>
-    <div class="bg-neutral-950 border border-white/20 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl">
-      <p class="text-base sm:text-lg leading-relaxed text-white">انكشفت الحقيقة، وعادت الدقائق المفقودة إلى مكانها.<br/>لكن أجمل ما في القضية مو السر… بل كل شخص كان جزءًا من الرحلة.</p>
-      <div class="pt-3 border-t border-white/15 space-y-2">
-        <p class="text-xl sm:text-2xl font-black text-white">أول مليونية من ملايين قادمة ❤️</p>
-        <p class="text-sm sm:text-base font-bold text-neutral-200">كل التوفيق والنجاح في القادم، ومنها للأعلى دائمًا.</p>
-        <p class="font-mono-tech text-xs text-emerald-400" dir="ltr">KEEP THE LIGHT ON.</p>
-      </div>
-    </div>
-    <button type="button" onclick="showFinalNote()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-mono-tech font-extrabold text-sm">CASE CLOSED — CELEBRATE</button>
-    <p id="finalMilestoneNote" class="hidden pt-2 text-base sm:text-lg font-mono-tech font-bold text-white fade-in">Your first million — and so well deserved! ❤️</p>
-  </div>`;
-  animateCounter('millionCounter',0,1000000,2300);
-  startConfetti();
+  audioCtrl.stopAll();document.body.style.backgroundColor='#050505';document.getElementById('scanlineOverlay').classList.add('opacity-0');mainContainer.innerHTML=`<div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8"><div class="inline-block px-4 py-1.5 rounded-full bg-neutral-900 border border-white/40 text-white font-mono-tech text-xs font-bold tracking-widest">CASE CLOSED — 1,000,000 FOLLOWERS</div><div class="py-2"><div id="millionCounter" class="font-mono-tech text-5xl sm:text-7xl font-black text-white">0</div><p class="text-white text-xs font-mono-tech mt-1">ONE MILLION FOLLOWERS</p></div><div class="bg-neutral-950 border border-white/20 rounded-2xl overflow-hidden shadow-2xl"><img src="${MEDIA_CONFIG.images.celebration}" alt="ONE MILLION CELEBRATION" class="w-full aspect-video object-cover bg-black"/></div><div class="bg-neutral-950 border border-white/20 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl"><p class="text-base sm:text-lg leading-relaxed text-white">إلى الشخص الذي وصل إلى المليون…<br/>هذا الرقم يحمل خلفه حكايات كثيرة، وأشخاصًا كانوا جزءًا من كل خطوة.</p><p class="text-xl sm:text-2xl font-black text-white leading-relaxed">لم تكن القضية عن المليون،<br/>بل عن كل من كان جزءًا من الوصول إليه.</p><p class="text-sm sm:text-base text-neutral-300">مليون متابع… وبداية حكايات أكبر.</p><p class="font-mono-tech text-xs text-emerald-400" dir="ltr">KEEP THE LIGHT ON.</p></div><p class="text-xs text-neutral-500">THE MILLION CASE · LAST TRANSMISSION</p></div>`;animateCounter('millionCounter',0,1000000,2300);startConfetti();
 }
-function showFinalNote(){document.getElementById('finalMilestoneNote').classList.remove('hidden');startConfetti();}
 function animateCounter(id,start,end,duration){
   const el=document.getElementById(id);if(!el)return;
   const began=performance.now();
