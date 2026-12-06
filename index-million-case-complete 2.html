@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>THE MILLION CASE — LAST TRANSMISSION | قضية المليون</title>
+  <meta name="description" content="اختفت إحدى عشرة دقيقة في ليلة المليون. افتح الملف واكتشف الحقيقة." />
+  <link rel="canonical" href="https://eilwilll.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
+  <meta property="og:description" content="اختفت إحدى عشرة دقيقة. ثلاثة مشتبه بهم. حقيقة واحدة تنتظر من يكشفها." />
+  <meta property="og:image" content="https://eilwilll.github.io/million-case-preview/preview.jpg" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/million-case-preview/preview.jpg" />
+  <meta property="og:image:width" content="1733" />
+  <meta property="og:image:height" content="907" />
+  <meta property="og:url" content="https://eilwilll.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
+  <meta name="twitter:description" content="اختفت إحدى عشرة دقيقة. هل تقدر تكشف الحقيقة؟" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/million-case-preview/preview.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg-dark:#050505;--green:#22c55e;--red:#dc2626;--burgundy:#9f1239}
+    *{box-sizing:border-box}
+    body{font-family:'Cairo',sans-serif;background:var(--bg-dark);color:#f3f4f6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+    .font-mono-tech{font-family:'JetBrains Mono',monospace}
+    .scanlines{background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%);background-size:100% 4px;pointer-events:none}
+    @keyframes vhsFlicker{0%,100%{opacity:.98}48%{opacity:.95}50%{opacity:.85}52%{opacity:.97}80%{opacity:.92}}
+    .vhs-flicker{animation:vhsFlicker 3.5s infinite}
+    @keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+    .shake-active{animation:shake .4s both}
+    @keyframes staticJitter{0%{transform:translate(0,0)}25%{transform:translate(-4px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-3px,-4px)}100%{transform:translate(3px,4px)}}
+    .static-screen{background:repeating-radial-gradient(circle at 30% 40%,rgba(255,255,255,.16),rgba(0,0,0,.92) 5px),repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,rgba(0,0,0,.9) 2px,rgba(0,0,0,.9) 4px);animation:staticJitter .06s infinite}
+    @keyframes glitch{0%,100%{transform:skew(0)}20%{transform:skew(-3deg)}40%{transform:skew(3deg)}60%{transform:skew(-2deg)}80%{transform:skew(2deg)}}
+    .glitch-text{animation:glitch .3s infinite;text-shadow:2px 0 #dc2626,-2px 0 #22c55e}
+    @keyframes pulseRed{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 20px 4px rgba(220,38,38,.3)}}
+    .pulse-red{animation:pulseRed 2s infinite}
+    .fade-in{animation:fadeIn .55s ease-out both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .text-burgundy{color:#9f1239}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    input{direction:ltr}
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a0a0a}::-webkit-scrollbar-thumb{background:#262626;border-radius:3px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-red-600 selection:text-white">
+  <div id="scanlineOverlay" class="fixed inset-0 scanlines z-40 opacity-60 transition-opacity duration-1000"></div>
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <div id="finaleStaticModal" class="fixed inset-0 z-[60] hidden static-screen flex flex-col items-center justify-center text-center px-4">
+    <div id="finaleStaticLabel" class="px-4 py-2 rounded bg-black/85 border border-white/50 text-white font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">SIGNAL STATIC // OVERRIDE</div>
+  </div>
+
+  <div id="horrorInterludeModal" class="fixed inset-0 z-[60] hidden bg-black flex flex-col items-center justify-center p-3">
+    <div id="staticLayer" class="fixed inset-0 static-screen z-10 flex flex-col items-center justify-center text-center px-4">
+      <div class="px-4 py-2 rounded bg-black/85 border border-red-600 text-red-500 font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">SIGNAL BREAK // STATIC NOISE</div>
+    </div>
+    <div id="horrorVideoLayer" class="relative z-20 hidden w-full max-w-3xl flex flex-col items-center gap-3">
+      <div id="choiceNotificationBanner" class="w-full rounded-xl px-4 py-3 border text-right shadow-2xl">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span id="choiceNotifTag" class="font-mono-tech text-[11px] font-bold tracking-wider">SYSTEM ALERT</span>
+          <span id="choiceNotifSource" class="font-mono-tech text-[10px] opacity-80">ARCHIVE_RELAY</span>
+        </div>
+        <div id="choiceNotifTitle" class="font-bold text-sm text-white"></div>
+        <p id="choiceNotifText" class="text-xs leading-relaxed text-neutral-200 mt-0.5"></p>
+      </div>
+      <video id="horrorInterludeVideo" playsinline preload="auto" class="w-full max-h-[75vh] rounded-2xl border border-red-800/70 bg-black shadow-2xl">
+        <source src="./abu-suhail-horror.mp4" type="video/mp4" />
+      </video>
+      <button type="button" onclick="finishHorrorInterlude()" class="px-5 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-neutral-300">تخطي المقطع</button>
+    </div>
+  </div>
+
+  <header id="topBar" class="sticky top-0 z-30 bg-black/90 backdrop-blur-md border-b border-neutral-800 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+        <span class="font-mono-tech text-xs sm:text-sm font-bold tracking-wider text-neutral-200">THE MILLION CASE</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="evidenceBtn" type="button" onclick="toggleEvidenceDrawer()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-semibold text-neutral-200">
+          <span>الأدلة</span><span class="font-mono-tech text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-full" id="clueCountBadge">0</span>
+        </button>
+        <button id="muteBtn" type="button" onclick="toggleMute()" class="flex items-center justify-center w-9 h-8 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-300" title="كتم / تشغيل المؤثرات">
+          <span id="muteIcon">🔊</span>
+        </button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto mt-2.5">
+      <div class="flex justify-between text-[10px] font-mono-tech text-neutral-500 mb-1">
+        <span id="stageLabel">STAGE 01 / 06 — SIGNAL</span><span id="progressPercent">16%</span>
+      </div>
+      <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden"><div id="progressBar" class="h-full bg-red-600 transition-all duration-700" style="width:16%"></div></div>
+    </div>
+  </header>
+
+  <main id="mainContainer" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 pb-16 relative z-20 w-full max-w-3xl mx-auto">
+    <div class="w-full max-w-lg fade-in text-center space-y-6">
+      <div class="inline-block px-3 py-1 rounded-full bg-red-950/60 border border-red-800/60 text-red-400 font-mono-tech text-xs tracking-widest">INCOMING TRANSMISSION…</div>
+      <div class="space-y-1">
+        <h1 class="font-mono-tech text-2xl sm:text-3xl font-extrabold text-white">THE LAST 11 MINUTES</h1>
+        <p class="text-neutral-400 text-sm">في ليلة المليون… اختفت إحدى عشرة دقيقة من السجل.</p>
+      </div>
+      <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 text-right shadow-2xl space-y-4">
+        <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+          <span class="font-mono-tech text-xs text-emerald-400 font-bold">● CLASSIFIED CASE FILE</span><span class="font-mono-tech text-[11px] text-red-500">RESTRICTED</span>
+        </div>
+        <p class="text-sm leading-7 text-neutral-300">وصلتنا نسخة تالفة من أرشيف ليلة وصول أبو Suhail إلى مليون متابع. التسجيل الرسمي يقفز من لحظة الاحتفال إلى ما بعدها… وهناك 11 دقيقة لا تظهر في أي نسخة.</p>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-neutral-500">المفقود:</span><span class="font-mono-tech text-white">11 MINUTES</span></div>
+          <div class="flex justify-between"><span class="text-neutral-500">المشتبه بهم:</span><span class="font-mono-tech text-red-400">KILLER / VLADIMIR / ARCHIVIST</span></div>
+          <div class="flex justify-between"><span class="text-neutral-500">حالة الملف:</span><span class="font-mono-tech text-red-500">TAMPERED</span></div>
+        </div>
+      </div>
+      <p class="text-sm text-neutral-300">ثلاثة أشخاص مرّوا على الملف. واحد منهم فقط يعرف أين ذهبت الدقائق الإحدى عشرة.</p>
+      <button id="playRecordingBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono-tech font-bold tracking-wider text-sm pulse-red">▶ OPEN THE CASE</button>
+      <p class="text-[11px] text-neutral-500">تبدأ المؤثرات الصوتية بعد الضغط. لا توجد موسيقى في هذه التجربة.</p>
+    </div>
+  </main>
+
+  <div id="evidenceDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleEvidenceDrawer()"></div>
+    <div class="absolute inset-y-0 left-0 w-80 max-w-[85vw] bg-neutral-950 border-r border-neutral-800 p-5 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
+        <div><h3 class="font-bold text-base text-white">ملف الأدلة المكتشفة</h3><p class="font-mono-tech text-[11px] text-neutral-400">EVIDENCE_LOG // CLASSIFIED</p></div>
+        <button type="button" onclick="toggleEvidenceDrawer()" class="p-1.5 rounded-lg bg-neutral-900 text-neutral-400">✕</button>
+      </div>
+      <div id="evidenceList" class="flex-1 overflow-y-auto space-y-3 text-sm"><p class="text-neutral-500 text-center py-8 text-xs">لم يتم تسجيل أدلة بعد. ابدأ التحقيق.</p></div>
+    </div>
+  </div>
+
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-t border-neutral-900/80 py-2.5 px-4 text-center">
+    <div class="max-w-3xl mx-auto flex items-center justify-between text-[11px] font-mono-tech text-neutral-500">
+      <span>PROJECT: LAST TRANSMISSION</span><span class="text-neutral-300 font-semibold">Made by <span class="text-burgundy font-bold">إيلين</span></span>
+    </div>
+  </footer>
+
+<script>
+const MEDIA_CONFIG = {
+  video: './abu-suhail-horror.mp4',
+  images: {
+    investigationRoom: './investigation-room.jpg',
+    killerTape: './killer-tape.jpg',
+    vladimirOffice: './vladimir-office.jpg',
+    celebration: './celebration.jpg'
+  }
+};
+
+const NOTICES = {
+  handover: {
+    tag:'ARCHIVE INTERCEPT // TRACE FOUND', source:'VLADIMIR_RELAY',
+    title:'تم تسجيل محاولة تسليم الملف',
+    text:'وصل طلب التسليم إلى النظام… لكن هناك جهة أخرى فتحت الاتصال قبل فلاديمير.',
+    style:'bg-emerald-950/90 border-emerald-500 text-emerald-200'
+  },
+  refuse: {
+    tag:'OVERRIDE ALERT // DIRECT BREACH', source:'COMMAND_INTERCEPT',
+    title:'تم رفض الأمر وتفعيل المراقبة',
+    text:'القناة فُتحت بالكامل. شخص ما يحاول منعك من الوصول إلى الدقائق المفقودة.',
+    style:'bg-rose-950/90 border-red-500 text-red-200'
+  },
+  wrongCode: {
+    tag:'DECRYPT FAILED // INTRUSION ALERT', source:'LOCK_SYSTEM',
+    title:'الرمز غير صحيح',
+    text:'لا تستعجل. اجمع نتيجة الشريط مع الدقائق المتبقية قبل منتصف الليل.',
+    style:'bg-red-950/95 border-red-500 text-red-200'
+  }
+};
+
+class AudioController {
+  constructor() {
+    this.isMuted = false;
+    this.ctx = null;
+    this.randomTimer = null;
+    this.activeSources = new Set();
+    this.staticSource = null;
+  }
+  getContext() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx?.state === 'suspended') this.ctx.resume().catch(()=>{});
+    return this.ctx;
+  }
+  playEffect(type='static') {
+    if (this.isMuted) return;
+    const ctx = this.getContext();
+    if (!ctx) return;
+    const config = {
+      static:{duration:.7,filter:'bandpass',freq:1450,q:.8,volume:.10},
+      footsteps:{duration:.28,filter:'lowpass',freq:230,q:1,volume:.18},
+      knock:{duration:.20,filter:'lowpass',freq:420,q:1.5,volume:.20},
+      whisper:{duration:1.1,filter:'bandpass',freq:900,q:2.4,volume:.075},
+      impact:{duration:.38,filter:'lowpass',freq:150,q:1.2,volume:.22}
+    }[type] || {duration:.5,filter:'bandpass',freq:1000,q:1,volume:.1};
+    try {
+      const length = Math.floor(ctx.sampleRate*config.duration);
+      const buffer = ctx.createBuffer(1,length,ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let prev=0;
+      for(let i=0;i<length;i++){const white=Math.random()*2-1;prev=prev*.15+white*.85;data[i]=prev;}
+      const src=ctx.createBufferSource();src.buffer=buffer;
+      const filter=ctx.createBiquadFilter();filter.type=config.filter;filter.frequency.value=config.freq;filter.Q.value=config.q;
+      const gain=ctx.createGain();const now=ctx.currentTime;
+      gain.gain.setValueAtTime(.001,now);
+      gain.gain.linearRampToValueAtTime(config.volume,now+.025);
+      gain.gain.exponentialRampToValueAtTime(.001,now+config.duration);
+      src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+      this.activeSources.add(src);
+      src.onended=()=>{this.activeSources.delete(src);try{src.disconnect();filter.disconnect();gain.disconnect();}catch(e){}};
+      src.start();src.stop(now+config.duration);
+    } catch(e){}
+  }
+  playStaticNoise(durationMs=1000) {
+    if(this.isMuted)return;
+    this.stopStaticNoise();
+    const ctx=this.getContext();if(!ctx)return;
+    try{
+      const length=Math.floor(ctx.sampleRate*durationMs/1000);
+      const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+      for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.32;
+      const src=ctx.createBufferSource();src.buffer=buffer;
+      const filter=ctx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1350;filter.Q.value=.7;
+      const gain=ctx.createGain(),now=ctx.currentTime,end=now+durationMs/1000;
+      gain.gain.setValueAtTime(.001,now);gain.gain.linearRampToValueAtTime(.16,now+.07);
+      gain.gain.setValueAtTime(.14,end-.12);gain.gain.exponentialRampToValueAtTime(.001,end);
+      src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+      this.staticSource=src;src.onended=()=>{if(this.staticSource===src)this.staticSource=null;};
+      src.start();src.stop(end);
+    }catch(e){}
+  }
+  stopStaticNoise(){if(this.staticSource){try{this.staticSource.stop();this.staticSource.disconnect();}catch(e){}this.staticSource=null;}}
+  startRandomEffects(){
+    this.stopRandomEffects();
+    const schedule=()=>{
+      if(this.isMuted||state.currentStage<2||state.currentStage>5)return;
+      this.randomTimer=setTimeout(()=>{
+        if(this.isMuted)return;
+        const pool=['static','footsteps','knock','whisper'];
+        this.playEffect(pool[Math.floor(Math.random()*pool.length)]);
+        if(Math.random()>.78)setTimeout(()=>{if(!this.isMuted)this.playEffect('knock');},520);
+        schedule();
+      },10000+Math.random()*13000);
+    };
+    if(!this.isMuted&&state.currentStage>=2&&state.currentStage<=5)schedule();
+  }
+  stopRandomEffects(){if(this.randomTimer){clearTimeout(this.randomTimer);this.randomTimer=null;}}
+  playNotificationChime(){this.playEffect('impact');}
+  stopAll(){
+    this.stopRandomEffects();this.stopStaticNoise();
+    this.activeSources.forEach(s=>{try{s.stop();}catch(e){}});
+    this.activeSources.clear();
+  }
+  toggleMute(){
+    this.isMuted=!this.isMuted;
+    const video=document.getElementById('horrorInterludeVideo');
+    if(this.isMuted){this.stopAll();if(video)video.muted=true;}
+    else {if(video)video.muted=false;if(state.currentStage>=2&&state.currentStage<=5)this.startRandomEffects();}
+    return this.isMuted;
+  }
+}
+const audioCtrl=new AudioController();
+const state={currentStage:1,clues:[],vladimirChoice:null,secretCode:'7913',horrorTimer:null,finaleTimer:null,confettiFrame:null};
+
+const mainContainer=document.getElementById('mainContainer');
+const progressBar=document.getElementById('progressBar');
+const progressPercent=document.getElementById('progressPercent');
+const stageLabel=document.getElementById('stageLabel');
+const clueCountBadge=document.getElementById('clueCountBadge');
+const evidenceList=document.getElementById('evidenceList');
+
+function addClue(title,detail){
+  if(state.clues.some(c=>c.title===title))return;
+  state.clues.push({title,detail});
+  clueCountBadge.textContent=state.clues.length;
+  renderEvidenceList();
+}
+function renderEvidenceList(){
+  if(!state.clues.length){evidenceList.innerHTML='<p class="text-neutral-500 text-center py-8 text-xs">لم يتم تسجيل أدلة بعد.</p>';return;}
+  evidenceList.innerHTML=state.clues.map(c=>`<div class="p-3 rounded-xl bg-neutral-900 border border-neutral-800"><div class="font-bold text-red-400 text-xs mb-1">${c.title}</div><div class="text-neutral-300 text-xs leading-relaxed">${c.detail}</div></div>`).join('');
+}
+function toggleEvidenceDrawer(){document.getElementById('evidenceDrawer').classList.toggle('hidden');}
+function toggleMute(){const muted=audioCtrl.toggleMute();document.getElementById('muteIcon').textContent=muted?'🔇':'🔊';}
+function updateProgress(stage,label,pct,color='bg-red-600'){
+  state.currentStage=stage;stageLabel.textContent=label;progressPercent.textContent=pct+'%';
+  progressBar.style.width=pct+'%';progressBar.className=`h-full transition-all duration-700 ${color}`;
+  if(stage>=2&&stage<=5)audioCtrl.startRandomEffects();else audioCtrl.stopRandomEffects();
+}
+function bindPlayButton(){
+  const btn=document.getElementById('playRecordingBtn');
+  if(btn&&!btn.dataset.bound){btn.dataset.bound='1';btn.addEventListener('click',()=>{if(btn.disabled)return;btn.disabled=true;audioCtrl.getContext();renderStage2();});}
+}
+bindPlayButton();
+
+function renderStage2(){
+  updateProgress(2,'STAGE 02 / 06 — THE KILLER TAPE',33);
+  addClue('الأثر الأول: تسجيل كيلر','الشريط يحتوي على توقيتات متباعدة. الفواصل الزمنية تتضاعف في كل مرة.');
+  mainContainer.innerHTML=`
+  <div class="w-full max-w-xl fade-in space-y-5">
+    <div class="relative bg-neutral-950 border-2 border-neutral-800 rounded-2xl p-5 sm:p-6 overflow-hidden vhs-flicker shadow-2xl">
+      <img src="${MEDIA_CONFIG.images.killerTape}" alt="KILLER TAPE" class="w-full h-44 object-cover rounded-xl border border-neutral-800 mb-4 opacity-85" />
+      <div class="flex justify-between items-center font-mono-tech text-xs text-neutral-400 mb-4"><span class="text-red-500 font-bold">● REC // DAMAGED TAPE</span><span dir="ltr">FILE: K-11</span></div>
+      <div class="bg-black/70 border border-neutral-800 rounded-xl p-4 space-y-3 text-right">
+        <div class="font-mono-tech text-[11px] text-neutral-500">RECOVERED TIMESTAMPS</div>
+        <div class="font-mono-tech text-center text-lg sm:text-xl text-emerald-400 tracking-wider" dir="ltr">02:14 — 02:17 — 02:23 — 02:35 — 02:59 — ?</div>
+        <p class="text-sm leading-7 text-neutral-200">"لا تبحث عن وقت اختفاء التسجيل… ابحث عن الوقت الذي كان يجب أن يظهر فيه. الفاصل يتضاعف في كل مرة."</p>
+        <p class="text-xs text-red-300">ما التوقيت التالي في التسلسل؟</p>
+      </div>
+    </div>
+    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 space-y-3">
+      <label for="timeAnswer" class="block text-sm text-neutral-300">أدخل التوقيت التالي بصيغة HH:MM</label>
+      <input id="timeAnswer" maxlength="5" placeholder="03:47" class="w-full text-center font-mono-tech text-2xl tracking-widest py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400 focus:outline-none focus:border-emerald-500"/>
+      <p id="timeError" class="hidden text-xs text-red-400">مو هذا التوقيت. راقب الفواصل: 3، 6، 12، 24…</p>
+      <button type="button" onclick="verifyTimeAnswer()" class="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold">تحليل الشريط</button>
+    </div>
+  </div>`;
+}
+function verifyTimeAnswer(){
+  const input=document.getElementById('timeAnswer');
+  if(!input)return;
+  if(input.value.trim()==='03:47'){
+    addClue('التوقيت المستعاد: 03:47','الفواصل تضاعفت: +3، +6، +12، +24، ثم +48 دقيقة. هذا هو التوقيت الذي حاول أحدهم إخفاءه.');
+    audioCtrl.playEffect('knock');
+    renderStage3();
+  }else document.getElementById('timeError').classList.remove('hidden');
+}
+
+function renderStage3(){
+  updateProgress(3,'STAGE 03 / 06 — SECOND PATTERN',50,'bg-red-600');
+  mainContainer.innerHTML=`
+  <div class="w-full max-w-xl fade-in space-y-5">
+    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <img src="${MEDIA_CONFIG.images.investigationRoom}" alt="ARCHIVE ROOM" class="w-full h-44 object-cover rounded-xl border border-neutral-800 opacity-85"/>
+      <div class="font-mono-tech text-xs text-red-400 font-bold">RECOVERED NOTE // KILLER</div>
+      <h2 class="text-xl font-extrabold">ملاحظة مخبأة داخل الشريط</h2>
+      <p class="text-sm leading-7 text-neutral-300">"التوقيت وحده لا يفتح الأرشيف. هناك رقم آخر تركته خلفي. كل رقم جديد يساوي الرقم السابق مضروبًا في اثنين، ثم أضف واحدًا."</p>
+      <div class="bg-black border border-neutral-800 rounded-xl p-4 text-center font-mono-tech text-2xl text-emerald-400 tracking-widest" dir="ltr">4 — 9 — 19 — 39 — ?</div>
+      <label for="sequenceAnswer" class="block text-sm text-neutral-300">ما الرقم التالي؟</label>
+      <input id="sequenceAnswer" inputmode="numeric" maxlength="3" placeholder="??" class="w-full text-center font-mono-tech text-2xl py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400"/>
+      <p id="sequenceError" class="hidden text-xs text-red-400">راجع القاعدة: اضرب في 2 ثم أضف 1.</p>
+      <button type="button" onclick="verifySequenceAnswer()" class="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold">تأكيد الرقم</button>
+    </div>
+  </div>`;
+}
+function verifySequenceAnswer(){
+  const input=document.getElementById('sequenceAnswer');
+  if(input&&input.value.trim()==='79'){
+    addClue('المفتاح الرقمي: 79','4 × 2 + 1 = 9، ثم 19، ثم 39، ثم 79. هذا هو أول جزء من رمز الأرشيف.');
+    audioCtrl.playEffect('impact');
+    renderStage4();
+  }else if(document.getElementById('sequenceError'))document.getElementById('sequenceError').classList.remove('hidden');
+}
+
+function renderStage4(){
+  updateProgress(4,'STAGE 04 / 06 — VLADIMIR INTERCEPT',66,'bg-emerald-600');
+  addClue('اعتراض فلاديمير: 23:47','الوقت المتبقي حتى منتصف الليل هو 13 دقيقة. احتفظ بالرقم كما هو.');
+  mainContainer.innerHTML=`
+  <div class="w-full max-w-xl fade-in space-y-5">
+    <div class="bg-[#04140b] border-2 border-emerald-800/70 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+      <img src="${MEDIA_CONFIG.images.vladimirOffice}" alt="VLADIMIR OFFICE" class="w-full h-44 object-cover rounded-xl border border-emerald-900/60 opacity-85"/>
+      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3 gap-2">
+        <div><div class="font-mono-tech text-xs text-emerald-400 font-bold">OFFICIAL TRANSMISSION // 23:47</div><h2 class="font-mono-tech text-lg font-extrabold text-white">VLADIMIR — SWAT COMMAND</h2></div>
+        <span class="px-2 py-1 rounded bg-red-950 border border-red-700 text-red-400 font-mono-tech text-[10px]">PRIORITY HIGH</span>
+      </div>
+      <div class="space-y-3 text-sm text-emerald-100 leading-relaxed">
+        <p>"هنا فلاديمير. أوقف التحقيق فورًا. التسجيل الذي تبحث عنه لا يخصك."</p>
+        <p class="text-emerald-300 font-semibold">"لكن إن كنت مصرًّا… انظر إلى وقت الاعتراض: 23:47. الرقم الأخير هو عدد الدقائق المتبقية حتى منتصف الليل."</p>
+        <p class="text-xs text-neutral-400">ملاحظة: لا تضرب الرقم ولا تطرح منه. احتفظ بعدد الدقائق كما هو.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <button type="button" onclick="handleVladimirChoice('handover')" class="p-3.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700 text-emerald-100 font-semibold text-sm">تسليم الملف لفلاديمير</button>
+        <button type="button" onclick="handleVladimirChoice('refuse')" class="p-3.5 rounded-xl bg-red-950 hover:bg-red-900 border border-red-700 text-red-100 font-semibold text-sm">رفض الأمر ومواصلة التحقيق</button>
+      </div>
+    </div>
+  </div>`;
+}
+function applyChoiceNotification(choice){
+  const cfg=NOTICES[choice]||NOTICES.refuse;
+  document.getElementById('choiceNotificationBanner').className=`w-full rounded-xl px-4 py-3 border text-right shadow-2xl ${cfg.style}`;
+  document.getElementById('choiceNotifTag').textContent=cfg.tag;
+  document.getElementById('choiceNotifSource').textContent=cfg.source;
+  document.getElementById('choiceNotifTitle').textContent=cfg.title;
+  document.getElementById('choiceNotifText').textContent=cfg.text;
+}
+function handleVladimirChoice(choice){
+  state.vladimirChoice=choice;
+  addClue('قرارك أمام فلاديمير',choice==='handover'?'سلّمت الملف. لكن نسخة احتياطية مجهولة ما زالت مفتوحة.':'رفضت الأمر. تم رصد محاولة اتصال من الأرشيف الخاص.');
+  triggerHorror(choice,()=>renderStage5());
+}
+function triggerHorror(choice='refuse',onDone=()=>renderStage5()){
+  const modal=document.getElementById('horrorInterludeModal');
+  const staticLayer=document.getElementById('staticLayer');
+  const videoLayer=document.getElementById('horrorVideoLayer');
+  const video=document.getElementById('horrorInterludeVideo');
+  applyChoiceNotification(choice);
+  modal.classList.remove('hidden');staticLayer.classList.remove('hidden');videoLayer.classList.add('hidden');
+  audioCtrl.playStaticNoise(1100);
+  if(state.horrorTimer)clearTimeout(state.horrorTimer);
+  state.horrorTimer=setTimeout(()=>{
+    audioCtrl.stopStaticNoise();staticLayer.classList.add('hidden');videoLayer.classList.remove('hidden');
+    audioCtrl.playNotificationChime(choice);
+    video.currentTime=0;video.muted=audioCtrl.isMuted;
+    let finished=false;
+    const done=()=>{if(finished)return;finished=true;video.removeEventListener('ended',done);video.removeEventListener('error',done);finishHorrorInterlude(onDone);};
+    video.addEventListener('ended',done);video.addEventListener('error',done);
+    video.play().catch(()=>{state.horrorTimer=setTimeout(done,2200);});
+    state.horrorTimer=setTimeout(done,30000);
+  },1100);
+}
+function finishHorrorInterlude(onDone){
+  if(state.horrorTimer){clearTimeout(state.horrorTimer);state.horrorTimer=null;}
+  const modal=document.getElementById('horrorInterludeModal'),video=document.getElementById('horrorInterludeVideo');
+  try{video.pause();video.currentTime=0;}catch(e){}
+  audioCtrl.stopStaticNoise();modal.classList.add('hidden');
+  if(typeof onDone==='function')onDone();
+}
+
+function renderStage5(){
+  updateProgress(5,'STAGE 05 / 06 — THE PRIVATE ARCHIVE',83,'bg-red-600');
+  audioCtrl.playEffect('impact');
+  mainContainer.innerHTML=`
+  <div class="w-full max-w-xl fade-in space-y-5">
+    <div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
+      <div class="text-center space-y-2">
+        <div class="font-mono-tech text-xs text-red-500 font-bold tracking-widest glitch-text">ENCRYPTED ARCHIVE // ACCESS REQUIRED</div>
+        <h2 class="font-mono-tech text-2xl font-extrabold text-white">11_MINUTES_MISSING</h2>
+        <p class="text-sm text-neutral-400">اجمع المفتاحين لفتح النسخة الخاصة.</p>
+      </div>
+      <img src="${MEDIA_CONFIG.images.investigationRoom}" alt="PRIVATE ARCHIVE" class="w-full h-36 object-cover rounded-xl border border-neutral-800 opacity-75"/>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="bg-black border border-neutral-800 rounded-xl p-3"><div class="text-[10px] text-neutral-500 font-mono-tech">KILLER KEY</div><div class="text-2xl text-emerald-400 font-mono-tech font-bold">79</div></div>
+        <div class="bg-black border border-neutral-800 rounded-xl p-3"><div class="text-[10px] text-neutral-500 font-mono-tech">VLADIMIR KEY</div><div class="text-2xl text-emerald-400 font-mono-tech font-bold">13</div></div>
+      </div>
+      <label for="codeInput" class="block text-sm text-neutral-300 text-center">أدخل الرمز المكوّن من أربعة أرقام</label>
+      <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="----" class="w-full text-center font-mono-tech text-3xl tracking-[.5em] py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400 focus:outline-none focus:border-emerald-500"/>
+      <p id="codeError" class="hidden text-xs text-red-400 text-center">فشل فك التشفير. راجع المفتاحين في ملف الأدلة.</p>
+      <div class="flex gap-2"><button type="button" onclick="verifySecretCode()" class="flex-1 py-3.5 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold">فتح الأرشيف</button><button type="button" onclick="showCodeHint()" class="px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-700 text-neutral-300 text-xs">تلميح</button></div>
+      <div id="codeHint" class="hidden text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-900 rounded-lg p-3 text-center">ضع رقم كيلر أولًا، ثم عدد الدقائق المتبقية من توقيت فلاديمير.</div>
+    </div>
+  </div>`;
+}
+function showCodeHint(){document.getElementById('codeHint').classList.remove('hidden');}
+function verifySecretCode(){
+  const input=document.getElementById('codeInput');
+  if(!input)return;
+  if(input.value.trim()===state.secretCode){
+    addClue('تم فتح الأرشيف الخاص','الرمز 7913 صحيح. لم يتم حذف الدقائق الإحدى عشرة… بل نُقلت إلى مجلد خاص.');
+    runStaticBurst(1300,'PRIVATE ARCHIVE // DECRYPTED',()=>renderReveal());
+  }else{
+    document.getElementById('codeError').classList.remove('hidden');
+    triggerHorror('wrongCode',()=>{const el=document.getElementById('codeInput');if(el)el.value='';});
+  }
+}
+function runStaticBurst(duration,label,onDone){
+  const modal=document.getElementById('finaleStaticModal'),txt=document.getElementById('finaleStaticLabel');
+  txt.textContent=label;modal.classList.remove('hidden');document.body.classList.add('shake-active');
+  audioCtrl.playStaticNoise(duration);
+  if(state.finaleTimer)clearTimeout(state.finaleTimer);
+  state.finaleTimer=setTimeout(()=>{
+    audioCtrl.stopStaticNoise();document.body.classList.remove('shake-active');modal.classList.add('hidden');
+    state.finaleTimer=null;if(typeof onDone==='function')onDone();
+  },duration);
+}
+
+function renderReveal(){
+  updateProgress(6,'STAGE 06 / 06 — THE TRUTH',100,'bg-white');
+  audioCtrl.stopRandomEffects();audioCtrl.playEffect('impact');
+  document.getElementById('scanlineOverlay').classList.add('opacity-0');
+  document.getElementById('statusDot').className='w-2.5 h-2.5 rounded-full bg-white';
+  mainContainer.innerHTML=`
+  <div class="w-full max-w-2xl fade-in text-center space-y-5 pb-8">
+    <div class="font-mono-tech text-xs text-red-500 font-bold tracking-widest glitch-text">SYSTEM OVERRIDE // ARCHIVIST IDENTIFIED</div>
+    <div class="bg-neutral-950 border border-red-900/70 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="space-y-2">
+        <p class="font-mono-tech text-xs text-neutral-500">THREE SUSPECTS. ONE SECRET.</p>
+        <h2 class="font-mono-tech text-2xl sm:text-3xl font-black text-white">THE ARCHIVIST.</h2>
+        <p class="text-lg font-bold text-red-400">أمين الأرشيف هو من أخفى الدقائق الإحدى عشرة.</p>
+      </div>
+      <div class="text-right space-y-3 text-sm leading-7 text-neutral-300">
+        <p>كيلر ترك لك نمط الأرقام. وفلاديمير حاول إيقاف وصولك إلى الملف. لكن لم يكن أيٌّ منهما هو من حذف التسجيل.</p>
+        <p>أمين الأرشيف نقل الدقائق الإحدى عشرة إلى مجلد خاص. لم يكن يحاول إتلاف الدليل… كان يحاول حماية رسالة شخصية صغيرة، رسالة لم يرد لها أن تضيع وسط ضجيج ليلة المليون.</p>
+      </div>
+      <div class="bg-black border border-neutral-800 rounded-xl p-4 space-y-2">
+        <div class="font-mono-tech text-[10px] text-neutral-500">RECOVERED PERSONAL MESSAGE</div>
+        <div class="font-mono-tech text-xl sm:text-2xl font-extrabold text-emerald-400 tracking-wider" dir="ltr">KEEP THE LIGHT ON</div>
+        <p class="text-xs text-neutral-400">خلّ النور شغّال… لا تطفّي أثر اللحظات الحلوة.</p>
+      </div>
+      <p class="text-xs text-neutral-500">الرسالة لم تكن شفرة تهديد. كانت تذكارًا أراد صاحبه أن يبقى.</p>
+    </div>
+    <button type="button" onclick="showCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-bold">إغلاق القضية والاحتفال بالمليون</button>
+  </div>`;
+}
+
+function showCelebration(){
+  runStaticBurst(850,'CASE CLOSED // 1,000,000',()=>renderCelebration());
+}
+function renderCelebration(){
+  audioCtrl.stopAll();
+  document.body.style.backgroundColor='#050505';
+  document.getElementById('scanlineOverlay').classList.add('opacity-0');
+  mainContainer.innerHTML=`
+  <div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8">
+    <div class="inline-block px-4 py-1.5 rounded-full bg-neutral-900 border border-white/40 text-white font-mono-tech text-xs font-bold tracking-widest">CASE CLOSED — 1,000,000 FOLLOWERS</div>
+    <div class="py-2"><div id="millionCounter" class="font-mono-tech text-5xl sm:text-7xl font-black text-white">0</div><p class="text-white text-xs font-mono-tech mt-1">KICK FOLLOWERS MILESTONE</p></div>
+    <div class="bg-neutral-950 border border-white/20 rounded-2xl overflow-hidden shadow-2xl"><img src="${MEDIA_CONFIG.images.celebration}" alt="ONE MILLION CELEBRATION" class="w-full aspect-video object-cover bg-black"/></div>
+    <div class="bg-neutral-950 border border-white/20 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl">
+      <p class="text-base sm:text-lg leading-relaxed text-white">انكشفت الحقيقة، وعادت الدقائق المفقودة إلى مكانها.<br/>لكن أجمل ما في القضية مو السر… بل كل شخص كان جزءًا من الرحلة.</p>
+      <div class="pt-3 border-t border-white/15 space-y-2">
+        <p class="text-xl sm:text-2xl font-black text-white">أول مليونية من ملايين قادمة ❤️</p>
+        <p class="text-sm sm:text-base font-bold text-neutral-200">كل التوفيق والنجاح في القادم، ومنها للأعلى دائمًا.</p>
+        <p class="font-mono-tech text-xs text-emerald-400" dir="ltr">KEEP THE LIGHT ON.</p>
+      </div>
+    </div>
+    <button type="button" onclick="showFinalNote()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-mono-tech font-extrabold text-sm">CASE CLOSED — CELEBRATE</button>
+    <p id="finalMilestoneNote" class="hidden pt-2 text-base sm:text-lg font-mono-tech font-bold text-white fade-in">Your first million — and so well deserved! ❤️</p>
+  </div>`;
+  animateCounter('millionCounter',0,1000000,2300);
+  startConfetti();
+}
+function showFinalNote(){document.getElementById('finalMilestoneNote').classList.remove('hidden');startConfetti();}
+function animateCounter(id,start,end,duration){
+  const el=document.getElementById(id);if(!el)return;
+  const began=performance.now();
+  function frame(now){if(!document.getElementById(id))return;const p=Math.min((now-began)/duration,1),eased=1-Math.pow(1-p,3);el.textContent=Math.floor(start+(end-start)*eased).toLocaleString('en-US');if(p<1)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+}
+function startConfetti(){
+  const canvas=document.getElementById('confettiCanvas');canvas.classList.remove('hidden');
+  const ctx=canvas.getContext('2d');canvas.width=innerWidth;canvas.height=innerHeight;
+  const pieces=Array.from({length:90},()=>({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,w:Math.random()*7+3,h:Math.random()*3+2,vy:Math.random()*2+1.5,vx:Math.random()*1.2-.6,a:Math.random()*6,spin:Math.random()*.1-.05}));
+  let frame=0;
+  function draw(){
+    if(state.currentStage!==6){ctx.clearRect(0,0,canvas.width,canvas.height);return;}
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{ctx.save();ctx.globalAlpha=.8;ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=['#fff','#e5e7eb','#d4d4d8'][Math.floor(Math.random()*3)];ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();p.y+=p.vy;p.x+=p.vx;p.a+=p.spin;if(p.y>canvas.height+10){p.y=-10;p.x=Math.random()*canvas.width;}});
+    frame++;state.confettiFrame=requestAnimationFrame(draw);
+  }
+  if(state.confettiFrame)cancelAnimationFrame(state.confettiFrame);
+  draw();
+}
+window.addEventListener('resize',()=>{
+  const canvas=document.getElementById('confettiCanvas');
+  if(!canvas.classList.contains('hidden')){canvas.width=innerWidth;canvas.height=innerHeight;}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)audioCtrl.stopRandomEffects();else if(state.currentStage>=2&&state.currentStage<=5)audioCtrl.startRandomEffects();});
+</script>
+</body>
+</html>
