@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -12,8 +11,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=15" />
-  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=15" />
+  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=17" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=17" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://eilwilll.github.io/" />
@@ -22,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=15" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=17" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -171,9 +170,9 @@
   <!-- Confetti Canvas for Stage 6 -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
 
-  <!-- FINALE STATIC INTERLUDE OVERLAY -->
+  <!-- FINALE STATIC INTERLUDE OVERLAY (BEFORE & AFTER STAGE 6) -->
   <div id="finaleStaticModal" class="fixed inset-0 z-50 hidden static-screen flex flex-col items-center justify-center text-center px-4">
-    <div class="px-4 py-2 rounded bg-black/85 border border-white/50 text-white font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">
+    <div id="finaleStaticLabel" class="px-4 py-2 rounded bg-black/85 border border-white/50 text-white font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">
       SIGNAL STATIC // FINAL REVEAL
     </div>
   </div>
@@ -705,25 +704,35 @@
             </div>
           </div>
 
-          <button type="button" onclick="triggerFinaleStaticAndStage6()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-bold text-sm transition transform active:scale-95">
+          <button type="button" onclick="triggerBeforeStage6Static()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-bold text-sm transition transform active:scale-95">
             كشف الفصل الأخير
           </button>
         </div>
       `;
     }
 
-    function triggerFinaleStaticAndStage6() {
+    function runStaticBurst(durationMs, labelText, onDone) {
       const finaleModal = document.getElementById('finaleStaticModal');
+      const finaleLabel = document.getElementById('finaleStaticLabel');
+      if (finaleLabel && labelText) {
+        finaleLabel.textContent = labelText;
+      }
       finaleModal.classList.remove('hidden');
       document.body.classList.add('shake-active');
-      audioCtrl.playStaticNoise(1300);
+      audioCtrl.playStaticNoise(durationMs);
 
       setTimeout(() => {
         audioCtrl.stopStaticNoise();
         document.body.classList.remove('shake-active');
         finaleModal.classList.add('hidden');
+        if (typeof onDone === 'function') onDone();
+      }, durationMs);
+    }
+
+    function triggerBeforeStage6Static() {
+      runStaticBurst(1300, 'SIGNAL STATIC // FINAL REVEAL', () => {
         renderStage6();
-      }, 1300);
+      });
     }
 
     function renderStage6() {
@@ -768,9 +777,13 @@
             </div>
           </div>
 
-          <button type="button" onclick="triggerExtraCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-white">
+          <button type="button" onclick="triggerAfterStage6Static()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-white">
             CASE CLOSED — CELEBRATE 1,000,000
           </button>
+
+          <p id="finalMilestoneNote" class="hidden pt-2 text-base sm:text-lg font-mono-tech font-bold text-white tracking-wide fade-in">
+            Your first million — and so well deserved!⭒
+          </p>
         </div>
       `;
 
@@ -791,8 +804,14 @@
       requestAnimationFrame(update);
     }
 
-    function triggerExtraCelebration() {
-      startConfetti();
+    function triggerAfterStage6Static() {
+      runStaticBurst(1200, 'SIGNAL STATIC // MILLION MILESTONE', () => {
+        const noteEl = document.getElementById('finalMilestoneNote');
+        if (noteEl) {
+          noteEl.classList.remove('hidden');
+        }
+        startConfetti();
+      });
     }
 
     function startConfetti() {
