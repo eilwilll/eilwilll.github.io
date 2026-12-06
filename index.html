@@ -11,8 +11,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview-v2.jpg" />
-  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview-v2.jpg" />
+  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=21" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=21" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://eilwilll.github.io/" />
@@ -21,8 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview-v2.jpg" />
-  <meta name="twitter:image:alt" content="THE MILLION CASE — LAST TRANSMISSION" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=21" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -131,6 +130,15 @@
       text-shadow: 2px 0 #dc2626, -2px 0 #22c55e;
     }
 
+    /* Alert Banner Slide In */
+    @keyframes alertDrop {
+      from { opacity: 0; transform: translateY(-14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .alert-drop {
+      animation: alertDrop 0.35s ease-out forwards;
+    }
+
     /* Pulse Glow */
     @keyframes pulseRed {
       0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
@@ -186,8 +194,17 @@
       </div>
     </div>
 
-    <div id="horrorVideoLayer" class="relative z-20 hidden w-full max-w-3xl flex flex-col items-center">
-      <video id="horrorInterludeVideo" playsinline autoplay class="w-full max-h-[85vh] rounded-2xl border border-red-800/70 bg-black shadow-2xl">
+    <div id="horrorVideoLayer" class="relative z-20 hidden w-full max-w-3xl flex flex-col items-center gap-3">
+      <div id="choiceNotificationBanner" class="w-full rounded-xl px-4 py-3 border text-right shadow-2xl alert-drop">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span id="choiceNotifTag" class="font-mono-tech text-[11px] font-bold tracking-wider">SYSTEM ALERT</span>
+          <span id="choiceNotifSource" class="font-mono-tech text-[10px] opacity-80">INCIDENT_LOG</span>
+        </div>
+        <div id="choiceNotifTitle" class="font-bold text-sm text-white"></div>
+        <p id="choiceNotifText" class="text-xs leading-relaxed text-neutral-200 mt-0.5"></p>
+      </div>
+
+      <video id="horrorInterludeVideo" playsinline autoplay class="w-full max-h-[78vh] rounded-2xl border border-red-800/70 bg-black shadow-2xl">
         <source src="./abu-suhail-horror.mp4" type="video/mp4" />
       </video>
     </div>
@@ -312,6 +329,23 @@
       }
     };
 
+    const CHOICE_NOTIFICATIONS = {
+      handover: {
+        tag: 'HANDOVER LOGGED // REMOTE TRACE',
+        source: 'SWAT_RELAY_01',
+        title: 'إشعار: تم تسجيل محاولة تسليم الملف',
+        text: 'التسجيل لم يُحذف من النظام... تم رصد بث مباشر غير متوقع لحظة التسليم.',
+        bannerClass: 'bg-emerald-950/90 border-emerald-500 text-emerald-200'
+      },
+      refuse: {
+        tag: 'OVERRIDE ALERT // DIRECT BREACH',
+        source: 'COMMAND_INTERCEPT',
+        title: 'إشعار: تم رفض الأمر وتفعيل المراقبة',
+        text: 'تجاوزت تعليمات فلاديمير... القناة فُتحت بالكامل وبدأ التحذير الأخير.',
+        bannerClass: 'bg-rose-950/90 border-red-500 text-red-200'
+      }
+    };
+
     class AudioController {
       constructor() {
         this.isMuted = false;
@@ -331,6 +365,36 @@
           this.ctx.resume().catch(() => {});
         }
         return this.ctx;
+      }
+
+      playNotificationChime(type = 'refuse') {
+        if (this.isMuted) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        try {
+          const now = ctx.currentTime;
+          const notes = type === 'handover' ? [587.33, 783.99] : [440, 311.13, 220];
+
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type === 'handover' ? 'sine' : 'sawtooth';
+            const startAt = now + idx * 0.11;
+            const endAt = startAt + 0.14;
+
+            osc.frequency.setValueAtTime(freq, startAt);
+            gain.gain.setValueAtTime(0.001, startAt);
+            gain.gain.linearRampToValueAtTime(0.14, startAt + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, endAt);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startAt);
+            osc.stop(endAt);
+          });
+        } catch (e) {}
       }
 
       playStaticNoise(durationMs = 1300) {
@@ -563,21 +627,40 @@
       `;
     }
 
+    function applyChoiceNotification(choice) {
+      const cfg = CHOICE_NOTIFICATIONS[choice] || CHOICE_NOTIFICATIONS.refuse;
+      const banner = document.getElementById('choiceNotificationBanner');
+      const tagEl = document.getElementById('choiceNotifTag');
+      const srcEl = document.getElementById('choiceNotifSource');
+      const titleEl = document.getElementById('choiceNotifTitle');
+      const textEl = document.getElementById('choiceNotifText');
+
+      if (banner) {
+        banner.className = `w-full rounded-xl px-4 py-3 border text-right shadow-2xl alert-drop ${cfg.bannerClass}`;
+      }
+      if (tagEl) tagEl.textContent = cfg.tag;
+      if (srcEl) srcEl.textContent = cfg.source;
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (textEl) textEl.textContent = cfg.text;
+    }
+
     function handleVladimirChoice(choice) {
       state.vladimirChoice = choice;
       if (choice === 'handover') {
-        addClue('تدخل فلاديمير', 'اخترت تسليم التسجيل، فحدث تشويش مفاجئ ومقطع رعب قبل فتح الملف السري.');
+        addClue('تدخل فلاديمير', 'اخترت تسليم التسجيل، فظهر إشعار تتبع مع المقطع بعد التشويش.');
       } else {
-        addClue('تدخل فلاديمير', 'اخترت رفض الأمر ومواصلة التحقيق، فحدث تشويش مفاجئ ومقطع رعب قبل فتح الملف السري.');
+        addClue('تدخل فلاديمير', 'اخترت رفض الأمر ومواصلة التحقيق، فظهر إشعار اختراق مع المقطع بعد التشويش.');
       }
-      triggerHandoverStaticAndHorror();
+      triggerHandoverStaticAndHorror(choice);
     }
 
-    function triggerHandoverStaticAndHorror() {
+    function triggerHandoverStaticAndHorror(choice = 'refuse') {
       const modal = document.getElementById('horrorInterludeModal');
       const staticLayer = document.getElementById('staticLayer');
       const videoLayer = document.getElementById('horrorVideoLayer');
       const videoEl = document.getElementById('horrorInterludeVideo');
+
+      applyChoiceNotification(choice);
 
       modal.classList.remove('hidden');
       staticLayer.classList.remove('hidden');
@@ -589,6 +672,8 @@
         audioCtrl.stopStaticNoise();
         staticLayer.classList.add('hidden');
         videoLayer.classList.remove('hidden');
+        audioCtrl.playNotificationChime(choice);
+
         videoEl.currentTime = 0;
         videoEl.muted = audioCtrl.isMuted;
 
@@ -785,7 +870,7 @@
           </button>
 
           <p id="finalMilestoneNote" class="hidden pt-2 text-base sm:text-lg font-mono-tech font-bold text-white tracking-wide fade-in">
-            Your first million — and so well deserved! ⭒
+            Your first million — and so well deserved! 
           </p>
         </div>
       `;
