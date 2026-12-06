@@ -11,8 +11,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=18" />
-  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=18" />
+  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=19" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=19" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://eilwilll.github.io/" />
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=18" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=19" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -167,13 +167,13 @@
   <!-- Global Scanline Overlay (Hidden in Stage 6 Celebration) -->
   <div id="scanlineOverlay" class="fixed inset-0 scanlines z-40 opacity-60 transition-opacity duration-1000"></div>
 
-  <!-- Confetti Canvas for Stage 6 -->
+  <!-- Celebration Canvas for Stage 6 -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
 
-  <!-- FINALE STATIC INTERLUDE OVERLAY (BEFORE & AFTER STAGE 6) -->
+  <!-- STATIC INTERLUDE OVERLAY -->
   <div id="finaleStaticModal" class="fixed inset-0 z-50 hidden static-screen flex flex-col items-center justify-center text-center px-4">
     <div id="finaleStaticLabel" class="px-4 py-2 rounded bg-black/85 border border-white/50 text-white font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">
-      SIGNAL STATIC // FINAL REVEAL
+      SIGNAL STATIC // OVERRIDE
     </div>
   </div>
 
@@ -332,7 +332,7 @@
         return this.ctx;
       }
 
-      playStaticNoise(durationMs = 1400) {
+      playStaticNoise(durationMs = 1300) {
         this.stopStaticNoise();
         if (this.isMuted) return;
         const ctx = this.getContext();
@@ -657,10 +657,30 @@
       document.getElementById('hintBox').classList.remove('hidden');
     }
 
+    function runStaticBurst(durationMs, labelText, onDone) {
+      const finaleModal = document.getElementById('finaleStaticModal');
+      const finaleLabel = document.getElementById('finaleStaticLabel');
+      if (finaleLabel && labelText) {
+        finaleLabel.textContent = labelText;
+      }
+      finaleModal.classList.remove('hidden');
+      document.body.classList.add('shake-active');
+      audioCtrl.playStaticNoise(durationMs);
+
+      setTimeout(() => {
+        audioCtrl.stopStaticNoise();
+        document.body.classList.remove('shake-active');
+        finaleModal.classList.add('hidden');
+        if (typeof onDone === 'function') onDone();
+      }, durationMs);
+    }
+
     function verifySecretCode() {
       const val = document.getElementById('codeInput').value.trim();
       if (val === state.secretCode) {
-        renderStage5();
+        runStaticBurst(1200, 'SIGNAL STATIC // SYSTEM BREACH', () => {
+          renderStage5();
+        });
       } else {
         document.getElementById('codeError').classList.remove('hidden');
       }
@@ -709,24 +729,6 @@
           </button>
         </div>
       `;
-    }
-
-    function runStaticBurst(durationMs, labelText, onDone) {
-      const finaleModal = document.getElementById('finaleStaticModal');
-      const finaleLabel = document.getElementById('finaleStaticLabel');
-      if (finaleLabel && labelText) {
-        finaleLabel.textContent = labelText;
-      }
-      finaleModal.classList.remove('hidden');
-      document.body.classList.add('shake-active');
-      audioCtrl.playStaticNoise(durationMs);
-
-      setTimeout(() => {
-        audioCtrl.stopStaticNoise();
-        document.body.classList.remove('shake-active');
-        finaleModal.classList.add('hidden');
-        if (typeof onDone === 'function') onDone();
-      }, durationMs);
     }
 
     function triggerBeforeStage6Static() {
@@ -821,28 +823,38 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const particles = Array.from({ length: 110 }, () => ({
+      const ribbons = Array.from({ length: 85 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height - canvas.height,
-        r: Math.random() * 5 + 3,
-        d: Math.random() * 2 + 1.5,
-        color: ['#ffffff', '#f3f4f6', '#e5e7eb', '#d1d5db'][Math.floor(Math.random() * 4)],
-        tilt: Math.random() * 10 - 5
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 3 + 1.5,
+        vy: Math.random() * 2.2 + 1.6,
+        vx: Math.random() * 1.4 - 0.7,
+        angle: Math.random() * Math.PI * 2,
+        spin: Math.random() * 0.12 - 0.06,
+        color: ['#ffffff', '#f3f4f6', '#e5e7eb', '#d4d4d8'][Math.floor(Math.random() * 4)],
+        alpha: Math.random() * 0.55 + 0.45
       }));
 
       let frame = 0;
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-          p.y += p.d;
-          p.x += Math.sin(frame * 0.03) * 0.8;
-          if (p.y > canvas.height) {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
+        ribbons.forEach(b => {
+          ctx.save();
+          ctx.globalAlpha = b.alpha;
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.angle);
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          ctx.restore();
+
+          b.y += b.vy;
+          b.x += b.vx + Math.sin(frame * 0.03 + b.y * 0.01) * 0.6;
+          b.angle += b.spin;
+
+          if (b.y > canvas.height + 15) {
+            b.y = -15;
+            b.x = Math.random() * canvas.width;
           }
         });
         frame++;
@@ -860,4 +872,4 @@
     });
   </script>
 </body>
-</html></html>
+</html>
