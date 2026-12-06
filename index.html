@@ -11,8 +11,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
-  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=13" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=13" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://eilwilll.github.io/" />
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
   <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
-  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=13" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -105,15 +105,15 @@
     }
     .static-screen {
       background:
-        repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.92) 5px),
+        repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.92) 5px),
         repeating-linear-gradient(
           0deg,
-          rgba(255, 255, 255, 0.1) 0px,
-          rgba(255, 255, 255, 0.1) 1px,
+          rgba(255, 255, 255, 0.12) 0px,
+          rgba(255, 255, 255, 0.12) 1px,
           rgba(0, 0, 0, 0.9) 2px,
           rgba(0, 0, 0, 0.9) 4px
         );
-      animation: staticJitter 0.07s infinite;
+      animation: staticJitter 0.06s infinite;
     }
 
     /* Glitch Text Effect */
@@ -169,6 +169,13 @@
 
   <!-- Confetti Canvas for Stage 6 -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- FINALE STATIC INTERLUDE OVERLAY -->
+  <div id="finaleStaticModal" class="fixed inset-0 z-50 hidden static-screen flex flex-col items-center justify-center text-center px-4">
+    <div class="px-4 py-2 rounded bg-black/85 border border-white/50 text-white font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">
+      SIGNAL STATIC // FINAL REVEAL
+    </div>
+  </div>
 
   <!-- MID-INVESTIGATION STATIC + HORROR VIDEO OVERLAY (AUTO-DISMISSES ON END) -->
   <div id="horrorInterludeModal" class="fixed inset-0 z-50 hidden bg-black flex flex-col items-center justify-center p-3">
@@ -307,21 +314,95 @@
     class AudioController {
       constructor() {
         this.isMuted = false;
-        this.currentAudio = null;
+        this.ctx = null;
+        this.staticSource = null;
+        this.staticGain = null;
+      }
+
+      getContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      playStaticNoise(durationMs = 1400) {
+        this.stopStaticNoise();
+        if (this.isMuted) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        try {
+          const sampleRate = ctx.sampleRate;
+          const length = Math.max(1, Math.floor(sampleRate * (durationMs / 1000)));
+          const buffer = ctx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+
+          let lastOut = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            const crackle = Math.random() > 0.992 ? (Math.random() * 2 - 1) * 1.4 : 0;
+            data[i] = (white * 0.75 + crackle * 0.25 + lastOut * 0.12) * 0.35;
+            lastOut = data[i];
+          }
+
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1600;
+          filter.Q.value = 0.65;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.01, ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.26, ctx.currentTime + Math.max(0.08, durationMs / 1000 - 0.15));
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          src.start();
+          src.stop(ctx.currentTime + durationMs / 1000);
+
+          this.staticSource = src;
+          this.staticGain = gain;
+        } catch (e) {}
+      }
+
+      stopStaticNoise() {
+        if (this.staticSource) {
+          try {
+            this.staticSource.stop();
+            this.staticSource.disconnect();
+          } catch (e) {}
+          this.staticSource = null;
+        }
+        if (this.staticGain) {
+          try {
+            this.staticGain.disconnect();
+          } catch (e) {}
+          this.staticGain = null;
+        }
       }
 
       stopAll() {
-        if (this.currentAudio) {
-          try {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-          } catch (e) {}
-          this.currentAudio = null;
-        }
+        this.stopStaticNoise();
       }
 
       toggleMute() {
         this.isMuted = !this.isMuted;
+        if (this.isMuted) {
+          this.stopStaticNoise();
+        }
         const videoEl = document.getElementById('horrorInterludeVideo');
         if (videoEl) {
           videoEl.muted = this.isMuted;
@@ -501,7 +582,10 @@
       staticLayer.classList.remove('hidden');
       videoLayer.classList.add('hidden');
 
+      audioCtrl.playStaticNoise(1200);
+
       setTimeout(() => {
+        audioCtrl.stopStaticNoise();
         staticLayer.classList.add('hidden');
         videoLayer.classList.remove('hidden');
         videoEl.currentTime = 0;
@@ -620,11 +704,25 @@
             </div>
           </div>
 
-          <button type="button" onclick="renderStage6()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-bold text-sm transition transform active:scale-95">
+          <button type="button" onclick="triggerFinaleStaticAndStage6()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-bold text-sm transition transform active:scale-95">
             كشف الفصل الأخير
           </button>
         </div>
       `;
+    }
+
+    function triggerFinaleStaticAndStage6() {
+      const finaleModal = document.getElementById('finaleStaticModal');
+      finaleModal.classList.remove('hidden');
+      document.body.classList.add('shake-active');
+      audioCtrl.playStaticNoise(1300);
+
+      setTimeout(() => {
+        audioCtrl.stopStaticNoise();
+        document.body.classList.remove('shake-active');
+        finaleModal.classList.add('hidden');
+        renderStage6();
+      }, 1300);
     }
 
     function renderStage6() {
