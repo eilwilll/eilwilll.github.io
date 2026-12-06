@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>THE MILLION CASE — LAST TRANSMISSION | قضية المليون</title>
+  <meta name="description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. تجربة تحقيق وغموض تفاعلية بمناسبة وصول أبو سويحل إلى مليون متابع." />
+  <link rel="canonical" href="https://eilwilll.github.io/" />
+
+  <!-- Open Graph / Facebook / Kick -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="THE MILLION CASE — LAST TRANSMISSION" />
+  <meta property="og:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
+  <meta property="og:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+  <meta property="og:image:secure_url" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://eilwilll.github.io/" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THE MILLION CASE — LAST TRANSMISSION" />
+  <meta name="twitter:description" content="وصلتك آخر إشارة. افتح الملف واكتشف الحقيقة. هل أنت مستعد للتحقيق؟" />
+  <meta name="twitter:image" content="https://eilwilll.github.io/twitter-preview.jpg?v=11" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo (Arabic) & JetBrains Mono (Terminal/Classified) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --tactical-green: #0a2e1a;
+      --neon-green: #22c55e;
+      --alert-red: #dc2626;
+      --burgundy: #9f1239;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: #f3f4f6;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .text-burgundy {
+      color: #9f1239;
+    }
+
+    /* Subtle CRT / VHS Scanlines */
+    .scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.35) 50%
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+    }
+
+    /* VHS Flicker */
+    @keyframes vhsFlicker {
+      0%, 100% { opacity: 0.98; }
+      48% { opacity: 0.95; }
+      50% { opacity: 0.85; }
+      52% { opacity: 0.97; }
+      80% { opacity: 0.92; }
+    }
+    .vhs-flicker {
+      animation: vhsFlicker 3.5s infinite;
+    }
+
+    /* Screen Shake for Stage 5 Glitch */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      10% { transform: translate(-6px, -4px) rotate(-0.5deg); }
+      20% { transform: translate(6px, 4px) rotate(0.5deg); }
+      30% { transform: translate(-8px, 2px) rotate(0deg); }
+      40% { transform: translate(5px, -5px) rotate(0.5deg); }
+      50% { transform: translate(-4px, 6px) rotate(-0.5deg); }
+      60% { transform: translate(6px, -2px) rotate(0deg); }
+      70% { transform: translate(-5px, -4px) rotate(0.5deg); }
+      80% { transform: translate(4px, 5px) rotate(-0.5deg); }
+      90% { transform: translate(-2px, 2px) rotate(0deg); }
+    }
+    .shake-active {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97) both infinite;
+    }
+
+    /* Static Noise Overlay */
+    @keyframes staticJitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 3px); }
+      50% { transform: translate(4px, -3px); }
+      75% { transform: translate(-3px, -4px); }
+      100% { transform: translate(3px, 4px); }
+    }
+    .static-screen {
+      background:
+        repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.92) 5px),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.1) 0px,
+          rgba(255, 255, 255, 0.1) 1px,
+          rgba(0, 0, 0, 0.9) 2px,
+          rgba(0, 0, 0, 0.9) 4px
+        );
+      animation: staticJitter 0.07s infinite;
+    }
+
+    /* Glitch Text Effect */
+    @keyframes glitchSkew {
+      0% { transform: skew(0deg); }
+      20% { transform: skew(-4deg); }
+      40% { transform: skew(4deg); }
+      60% { transform: skew(-2deg); }
+      80% { transform: skew(2deg); }
+      100% { transform: skew(0deg); }
+    }
+    .glitch-text {
+      animation: glitchSkew 0.3s infinite;
+      text-shadow: 2px 0 #dc2626, -2px 0 #22c55e;
+    }
+
+    /* Pulse Glow */
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 20px 4px rgba(220, 38, 38, 0.35); }
+    }
+    .pulse-red {
+      animation: pulseRed 2s infinite;
+    }
+
+    @keyframes pulseWhite {
+      0%, 100% { box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.25); }
+      50% { box-shadow: 0 0 28px 6px rgba(255, 255, 255, 0.45); }
+    }
+    .pulse-white {
+      animation: pulseWhite 2.5s infinite;
+    }
+
+    /* Smooth Fade */
+    .fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-red-600 selection:text-white">
+
+  <!-- Global Scanline Overlay (Hidden in Stage 6 Celebration) -->
+  <div id="scanlineOverlay" class="fixed inset-0 scanlines z-40 opacity-60 transition-opacity duration-1000"></div>
+
+  <!-- Confetti Canvas for Stage 6 -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- MID-INVESTIGATION STATIC + HORROR VIDEO OVERLAY (AUTO-DISMISSES ON END) -->
+  <div id="horrorInterludeModal" class="fixed inset-0 z-50 hidden bg-black flex flex-col items-center justify-center p-3">
+    <div id="staticLayer" class="fixed inset-0 static-screen z-10 flex flex-col items-center justify-center text-center px-4">
+      <div class="px-4 py-2 rounded bg-black/85 border border-red-600 text-red-500 font-mono-tech text-xs sm:text-sm font-bold tracking-widest glitch-text">
+        SIGNAL BREAK // STATIC NOISE
+      </div>
+    </div>
+
+    <div id="horrorVideoLayer" class="relative z-20 hidden w-full max-w-3xl flex flex-col items-center">
+      <video id="horrorInterludeVideo" playsinline autoplay class="w-full max-h-[85vh] rounded-2xl border border-red-800/70 bg-black shadow-2xl">
+        <source src="./abu-suhail-horror.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION / INVESTIGATION BAR -->
+  <header id="topBar" class="sticky top-0 z-30 bg-black/90 backdrop-blur-md border-b border-neutral-800 px-4 py-3 transition-colors duration-700">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <!-- Case ID -->
+      <div class="flex items-center gap-2">
+        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+        <span class="font-mono-tech text-xs sm:text-sm font-bold tracking-wider text-neutral-200">
+          THE MILLION CASE
+        </span>
+      </div>
+
+      <!-- Controls: Evidence Drawer & Audio Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="evidenceBtn" type="button" onclick="toggleEvidenceDrawer()" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-semibold text-neutral-200 transition active:scale-95">
+          <span>الأدلة</span>
+          <span class="font-mono-tech text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-full" id="clueCountBadge">0</span>
+        </button>
+
+        <button id="muteBtn" type="button" onclick="toggleMute()" class="flex items-center justify-center w-9 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition active:scale-95" title="كتم / تشغيل الصوت">
+          <span id="muteIcon" class="text-sm">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="max-w-3xl mx-auto mt-2.5">
+      <div class="flex justify-between text-[10px] font-mono-tech text-neutral-500 mb-1">
+        <span id="stageLabel">STAGE 01 / 06 — SIGNAL</span>
+        <span id="progressPercent">16%</span>
+      </div>
+      <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-red-600 transition-all duration-700 ease-out" style="width: 16%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE CONTAINER -->
+  <main id="mainContainer" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 pb-16 relative z-20 w-full max-w-3xl mx-auto">
+    <div class="w-full max-w-lg fade-in text-center space-y-6">
+      <div class="inline-block px-3 py-1 rounded-full bg-red-950/60 border border-red-800/60 text-red-400 font-mono-tech text-xs tracking-widest">
+        INCOMING TRANSMISSION…
+      </div>
+
+      <div class="space-y-1">
+        <h1 class="font-mono-tech text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          UNKNOWN SOURCE
+        </h1>
+        <p class="text-neutral-400 text-sm">تم رصد إشارة غامضة من مصدر غير معروف</p>
+      </div>
+
+      <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-5 text-right shadow-2xl space-y-4">
+        <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+          <span class="font-mono-tech text-xs text-emerald-400 font-bold">● NEW FILE RECEIVED</span>
+          <span class="font-mono-tech text-[11px] text-neutral-500">ARCHIVED</span>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-neutral-400">المرسل:</span>
+            <span class="font-mono-tech font-bold text-white">KILLER</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-neutral-400">اسم الملف:</span>
+            <span class="font-mono-tech text-xs bg-neutral-900 px-2 py-1 rounded text-neutral-200">KILLER_OLD_RECORDING.mp3</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-neutral-400">الحالة:</span>
+            <span class="font-mono-tech text-xs text-red-500 font-bold">DECEASED (متوفى)</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="playRecordingBtn" type="button" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono-tech font-bold tracking-wider text-sm transition transform active:scale-95 pulse-red cursor-pointer">
+        ▶ PLAY RECORDING
+      </button>
+      <p class="text-[11px] text-neutral-500">ملاحظة: يبدأ المقطع والمؤثرات عند الضغط على الزر</p>
+    </div>
+  </main>
+
+  <!-- EVIDENCE / CLUES DRAWER MODAL -->
+  <div id="evidenceDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleEvidenceDrawer()"></div>
+    <div class="absolute inset-y-0 left-0 w-80 max-w-[85vw] bg-neutral-950 border-r border-neutral-800 p-5 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-800 pb-3 mb-4">
+        <div>
+          <h3 class="font-bold text-base text-white">ملف الأدلة المكتشفة</h3>
+          <p class="font-mono-tech text-[11px] text-neutral-400">EVIDENCE_LOG // CLASSIFIED</p>
+        </div>
+        <button type="button" onclick="toggleEvidenceDrawer()" class="p-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white">✕</button>
+      </div>
+      <div id="evidenceList" class="flex-1 overflow-y-auto space-y-3 text-sm">
+        <p class="text-neutral-500 text-center py-8 text-xs">لم يتم تسجيل أدلة بعد. ابدأ التحقيق.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSISTENT FOOTER / SIGNATURE -->
+  <footer id="pageFooter" class="fixed bottom-0 inset-x-0 z-30 bg-black/85 backdrop-blur-md border-t border-neutral-900/80 py-2.5 px-4 text-center">
+    <div class="max-w-3xl mx-auto flex items-center justify-between text-[11px] font-mono-tech text-neutral-500">
+      <span>PROJECT: LAST TRANSMISSION</span>
+      <span class="text-neutral-300 font-semibold tracking-wide">Made by <span class="text-burgundy font-bold">إيلين</span></span>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    const MEDIA_CONFIG = {
+      video: {
+        horrorClip: './abu-suhail-horror.mp4'
+      },
+      images: {
+        investigationRoom: './investigation-room.jpg',
+        killerTape: './killer-tape.jpg',
+        vladimirOffice: './vladimir-office.jpg',
+        celebration: './celebration.jpg',
+        twitterPreview: './twitter-preview.jpg'
+      }
+    };
+
+    class AudioController {
+      constructor() {
+        this.isMuted = false;
+        this.currentAudio = null;
+      }
+
+      stopAll() {
+        if (this.currentAudio) {
+          try {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+          } catch (e) {}
+          this.currentAudio = null;
+        }
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        const videoEl = document.getElementById('horrorInterludeVideo');
+        if (videoEl) {
+          videoEl.muted = this.isMuted;
+        }
+        return this.isMuted;
+      }
+    }
+
+    const audioCtrl = new AudioController();
+
+    const state = {
+      currentStage: 1,
+      clues: [],
+      vladimirChoice: null,
+      secretCode: '2026'
+    };
+
+    const mainContainer = document.getElementById('mainContainer');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = document.getElementById('progressPercent');
+    const stageLabel = document.getElementById('stageLabel');
+    const clueCountBadge = document.getElementById('clueCountBadge');
+    const evidenceList = document.getElementById('evidenceList');
+
+    function addClue(title, detail) {
+      if (state.clues.some(c => c.title === title)) return;
+      state.clues.push({ title, detail });
+      clueCountBadge.textContent = state.clues.length;
+      renderEvidenceList();
+    }
+
+    function renderEvidenceList() {
+      if (state.clues.length === 0) {
+        evidenceList.innerHTML = '<p class="text-neutral-500 text-center py-8 text-xs">لم يتم تسجيل أدلة بعد.</p>';
+        return;
+      }
+      evidenceList.innerHTML = state.clues.map(c => `
+        <div class="p-3 rounded-xl bg-neutral-900 border border-neutral-800">
+          <div class="font-bold text-red-400 text-xs mb-1">${c.title}</div>
+          <div class="text-neutral-300 text-xs leading-relaxed">${c.detail}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleEvidenceDrawer() {
+      const drawer = document.getElementById('evidenceDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function toggleMute() {
+      const muted = audioCtrl.toggleMute();
+      document.getElementById('muteIcon').textContent = muted ? '🔇' : '🔊';
+    }
+
+    function updateProgress(stage, label, pct, colorClass = 'bg-red-600') {
+      state.currentStage = stage;
+      stageLabel.textContent = label;
+      progressPercent.textContent = pct + '%';
+      progressBar.style.width = pct + '%';
+      progressBar.className = `h-full transition-all duration-700 ease-out ${colorClass}`;
+    }
+
+    function startExperience() {
+      renderStage2();
+    }
+
+    function bindPlayButton() {
+      const playBtn = document.getElementById('playRecordingBtn');
+      if (playBtn && !playBtn.dataset.bound) {
+        playBtn.dataset.bound = '1';
+        const go = (e) => {
+          e.preventDefault();
+          startExperience();
+        };
+        playBtn.addEventListener('click', go);
+        playBtn.addEventListener('pointerup', go);
+      }
+    }
+
+    bindPlayButton();
+    document.addEventListener('DOMContentLoaded', bindPlayButton);
+    window.addEventListener('load', bindPlayButton);
+
+    function renderStage2() {
+      updateProgress(2, 'STAGE 02 / 06 — VHS ARCHIVE', 33, 'bg-red-600');
+      addClue('تردد التسجيل (كيلر)', 'تم رصد رمز التردد <span class="font-mono-tech text-white font-bold">2026</span> داخل تسجيل كيلر القديم.');
+
+      mainContainer.innerHTML = `
+        <div class="w-full max-w-xl fade-in space-y-5">
+          <div class="relative bg-neutral-950 border-2 border-neutral-800 rounded-2xl p-5 sm:p-6 overflow-hidden vhs-flicker shadow-2xl">
+            <img src="${MEDIA_CONFIG.images.killerTape}" alt="KILLER TAPE" class="w-full h-44 object-cover rounded-xl border border-neutral-800 mb-4 opacity-85" />
+
+            <div class="flex justify-between items-center font-mono-tech text-xs text-neutral-400 mb-4">
+              <span class="flex items-center gap-1.5 text-red-500 font-bold">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC ●
+              </span>
+              <span>CAM_04 // FREQ: <strong class="text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded">2026</strong></span>
+            </div>
+
+            <div class="flex items-center justify-center gap-1 h-10 my-3 opacity-80">
+              ${Array.from({length: 20}, () => `<div class="w-1.5 bg-red-500/80 rounded-full animate-pulse" style="height: ${20 + Math.random() * 80}%; animation-delay: ${Math.random()}s"></div>`).join('')}
+            </div>
+
+            <div class="bg-black/70 border border-neutral-800 rounded-xl p-4 space-y-3 text-right">
+              <div class="font-mono-tech text-[11px] text-neutral-500">TRANSCRIPT // KILLER_OLD_RECORDING.mp3</div>
+              <p class="text-sm sm:text-base leading-relaxed text-neutral-200">
+                "إذا وصلك هذا التسجيل... فهذا يعني أنهم لم يتمكنوا من إخفائه. سيظهر شخص يحاول إيقافك ويطلب منك تسليم الملف... لا تثق به."
+              </p>
+              <p class="text-sm sm:text-base leading-relaxed text-red-400 font-semibold">
+                "الملف السري <span class="font-mono-tech text-white">1000000_FINAL</span> مقفل... تذكر رقم التردد <span class="font-mono-tech text-emerald-400 underline">2026</span>."
+              </p>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="renderStage3()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-semibold text-sm transition active:scale-95">
+              متابعة التحقيق ←
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage3() {
+      updateProgress(3, 'STAGE 03 / 06 — SWAT INTERVENTION', 50, 'bg-emerald-600');
+
+      mainContainer.innerHTML = `
+        <div class="w-full max-w-xl fade-in space-y-5">
+          <div class="bg-[#04140b] border-2 border-emerald-800/70 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <img src="${MEDIA_CONFIG.images.vladimirOffice}" alt="VLADIMIR OFFICE" class="w-full h-44 object-cover rounded-xl border border-emerald-900/60 opacity-85" />
+
+            <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3">
+              <div>
+                <div class="font-mono-tech text-xs text-emerald-400 font-bold tracking-widest">OFFICIAL TRANSMISSION</div>
+                <h2 class="font-mono-tech text-lg sm:text-xl font-extrabold text-white mt-0.5">VLADIMIR — SWAT COMMAND</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-red-950/80 border border-red-700 text-red-400 font-mono-tech text-[10px] font-bold">
+                PRIORITY: HIGH
+              </span>
+            </div>
+
+            <div id="vladimirDialogue" class="space-y-3 text-sm sm:text-base text-emerald-100 leading-relaxed">
+              <p>"هنا القائد فلاديمير من وحدة SWAT. تم رصد وصولك إلى تسجيل غير مصرح به."</p>
+              <p class="text-emerald-300 font-semibold">"أمر رسمي: سلّم التسجيل فورًا وأوقف هذا التحقيق. هذه القضية مغلقة."</p>
+            </div>
+
+            <div id="vladimirChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button type="button" onclick="handleVladimirChoice('handover')" class="p-3.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700 text-emerald-100 font-semibold text-sm transition active:scale-95">
+                تسليم التسجيل
+              </button>
+              <button type="button" onclick="handleVladimirChoice('refuse')" class="p-3.5 rounded-xl bg-red-950/80 hover:bg-red-900 border border-red-700 text-red-100 font-semibold text-sm transition active:scale-95">
+                رفض الأمر ومواصلة التحقيق
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleVladimirChoice(choice) {
+      state.vladimirChoice = choice;
+      if (choice === 'handover') {
+        addClue('تدخل فلاديمير', 'اخترت تسليم التسجيل، فحدث تشويش مفاجئ ومقطع رعب قبل فتح الملف السري.');
+      } else {
+        addClue('تدخل فلاديمير', 'اخترت رفض الأمر ومواصلة التحقيق، فحدث تشويش مفاجئ ومقطع رعب قبل فتح الملف السري.');
+      }
+      triggerHandoverStaticAndHorror();
+    }
+
+    function triggerHandoverStaticAndHorror() {
+      const modal = document.getElementById('horrorInterludeModal');
+      const staticLayer = document.getElementById('staticLayer');
+      const videoLayer = document.getElementById('horrorVideoLayer');
+      const videoEl = document.getElementById('horrorInterludeVideo');
+
+      modal.classList.remove('hidden');
+      staticLayer.classList.remove('hidden');
+      videoLayer.classList.add('hidden');
+
+      setTimeout(() => {
+        staticLayer.classList.add('hidden');
+        videoLayer.classList.remove('hidden');
+        videoEl.currentTime = 0;
+        videoEl.muted = audioCtrl.isMuted;
+
+        const onVideoDone = () => {
+          videoEl.removeEventListener('ended', onVideoDone);
+          videoEl.removeEventListener('error', onVideoDone);
+          finishHorrorInterlude();
+        };
+
+        videoEl.addEventListener('ended', onVideoDone);
+        videoEl.addEventListener('error', onVideoDone);
+
+        videoEl.play().catch(() => {
+          setTimeout(onVideoDone, 2500);
+        });
+      }, 1200);
+    }
+
+    function finishHorrorInterlude() {
+      const modal = document.getElementById('horrorInterludeModal');
+      const videoEl = document.getElementById('horrorInterludeVideo');
+      try {
+        videoEl.pause();
+        videoEl.currentTime = 0;
+      } catch (e) {}
+      audioCtrl.stopAll();
+      modal.classList.add('hidden');
+      renderStage4();
+    }
+
+    function renderStage4() {
+      updateProgress(4, 'STAGE 04 / 06 — ENCRYPTED FILE', 66, 'bg-rose-800');
+
+      mainContainer.innerHTML = `
+        <div class="w-full max-w-md fade-in space-y-5">
+          <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-6 shadow-2xl space-y-5 text-center">
+            <img src="${MEDIA_CONFIG.images.investigationRoom}" alt="INVESTIGATION ROOM" class="w-full h-36 object-cover rounded-xl border border-neutral-800 opacity-80" />
+
+            <div class="space-y-1">
+              <div class="font-mono-tech text-xs text-burgundy font-bold">ENCRYPTED ARCHIVE</div>
+              <h2 class="font-mono-tech text-xl font-extrabold text-white">1000000_FINAL</h2>
+              <p class="text-xs text-neutral-400">أدخل رمز التردد الذي ظهر في تسجيل كيلر لفك التشفير</p>
+            </div>
+
+            <input id="codeInput" type="tel" maxlength="4" placeholder="----" class="w-full text-center font-mono-tech text-3xl tracking-[0.5em] py-3 rounded-xl bg-black border border-neutral-700 text-emerald-400 focus:outline-none focus:border-emerald-500" />
+
+            <div id="codeError" class="text-xs text-red-500 hidden">الرمز غير صحيح. راجع ملف الأدلة أو التسجيل.</div>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="verifySecretCode()" class="flex-1 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition active:scale-95">
+                فك التشفير
+              </button>
+              <button type="button" onclick="showHint()" class="px-4 py-3.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 text-xs font-semibold transition">
+                تلميح
+              </button>
+            </div>
+
+            <div id="hintBox" class="hidden text-xs text-burgundy bg-rose-950/30 border border-rose-900/50 rounded-lg p-2.5">
+              تلميح: رقم التردد الذي ذكره كيلر في المرحلة الثانية هو <span class="font-mono-tech font-bold">2026</span>.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showHint() {
+      document.getElementById('hintBox').classList.remove('hidden');
+    }
+
+    function verifySecretCode() {
+      const val = document.getElementById('codeInput').value.trim();
+      if (val === state.secretCode) {
+        renderStage5();
+      } else {
+        document.getElementById('codeError').classList.remove('hidden');
+      }
+    }
+
+    function renderStage5() {
+      updateProgress(5, 'STAGE 05 / 06 — SYSTEM BREACH', 83, 'bg-red-600');
+
+      document.body.classList.add('shake-active');
+      setTimeout(() => {
+        document.body.classList.remove('shake-active');
+      }, 1200);
+
+      mainContainer.innerHTML = `
+        <div class="w-full max-w-xl fade-in text-center space-y-6">
+          <div class="font-mono-tech text-xs text-red-500 font-bold tracking-widest glitch-text">
+            SYSTEM OVERRIDE // OPERATOR IDENTIFIED
+          </div>
+
+          <div class="space-y-4 bg-neutral-950/90 border border-red-900/60 rounded-2xl p-6 shadow-2xl">
+            <div class="space-y-2 text-sm text-neutral-400 border-b border-neutral-800 pb-4">
+              <p><span class="font-mono-tech text-white font-bold">KILLER:</span> "لا تثق بأحد..."</p>
+              <p><span class="font-mono-tech text-emerald-400 font-bold">VLADIMIR:</span> "أوقف التحقيق فورًا..."</p>
+            </div>
+
+            <div class="py-2 space-y-2">
+              <h2 class="font-mono-tech text-xl sm:text-2xl font-extrabold text-white tracking-wide">
+                ALL THESE VOICES… ONE PERSON.
+              </h2>
+              <p class="text-lg sm:text-xl font-bold text-red-400">
+                كل هذه الأصوات… كانت لشخص واحد.
+              </p>
+            </div>
+
+            <div class="bg-black/80 border border-neutral-800 rounded-xl p-4 font-mono-tech text-xs sm:text-sm space-y-1.5 text-neutral-200">
+              <div>KILLER: <span class="text-burgundy font-bold">VOICED BY ABU SUHAIL</span></div>
+              <div>VLADIMIR: <span class="text-burgundy font-bold">VOICED BY ABU SUHAIL</span></div>
+              <div class="pt-2 text-neutral-400 text-[11px]">
+                THE PERSON BEHIND THE CHARACTERS WAS THE PERSON BEHIND THE STORY.
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="renderStage6()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-bold text-sm transition transform active:scale-95">
+            كشف الفصل الأخير
+          </button>
+        </div>
+      `;
+    }
+
+    function renderStage6() {
+      updateProgress(6, 'STAGE 06 / 06 — 1,000,000', 100, 'bg-white');
+      audioCtrl.stopAll();
+
+      document.getElementById('scanlineOverlay').classList.add('opacity-0');
+      document.body.style.backgroundColor = '#050505';
+      document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-white';
+
+      startConfetti();
+
+      mainContainer.innerHTML = `
+        <div class="w-full max-w-2xl fade-in text-center space-y-6 pb-8">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-neutral-900 border border-white/40 text-white font-mono-tech text-xs font-bold tracking-widest">
+            CASE CLOSED — 1,000,000 FOLLOWERS
+          </div>
+
+          <div class="py-2">
+            <div id="millionCounter" class="font-mono-tech text-5xl sm:text-7xl font-black text-white tracking-tight">
+              0
+            </div>
+            <p class="text-white text-xs sm:text-sm font-mono-tech mt-1">KICK FOLLOWERS MILESTONE</p>
+          </div>
+
+          <div class="bg-neutral-950 border border-white/20 rounded-2xl overflow-hidden shadow-2xl">
+            <img src="${MEDIA_CONFIG.images.celebration}" alt="1,000,000 CELEBRATION" class="w-full aspect-video object-cover bg-black" />
+          </div>
+
+          <div class="bg-neutral-950 border border-white/20 rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xl">
+            <p class="text-base sm:text-lg leading-relaxed text-white">
+              أُغلق الملف، انكشفت كل الخيوط.<br/>
+              خلف كيلر وفلاديمير، كان هناك صوت واحد صنع كل هذا الغموض!
+            </p>
+            <div class="pt-3 border-t border-white/15 space-y-1">
+              <p class="text-xl sm:text-2xl font-black text-white">
+                أول مليونية من ملايين قادمة
+              </p>
+              <p class="text-sm sm:text-base font-bold text-white">
+                كل التوفيق والنجاح في القادم، ومنها للأعلى دائمًا
+              </p>
+            </div>
+          </div>
+
+          <button type="button" onclick="triggerExtraCelebration()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-mono-tech font-extrabold text-sm tracking-wider transition transform active:scale-95 pulse-white">
+            CASE CLOSED — CELEBRATE 1,000,000
+          </button>
+        </div>
+      `;
+
+      animateCounter('millionCounter', 0, 1000000, 2200);
+    }
+
+    function animateCounter(id, start, end, duration) {
+      const el = document.getElementById(id);
+      const startTime = performance.now();
+      function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(start + (end - start) * eased);
+        el.textContent = current.toLocaleString('en-US');
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function triggerExtraCelebration() {
+      startConfetti();
+    }
+
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 5 + 3,
+        d: Math.random() * 2 + 1.5,
+        color: ['#ffffff', '#f3f4f6', '#e5e7eb', '#d1d5db'][Math.floor(Math.random() * 4)],
+        tilt: Math.random() * 10 - 5
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.d;
+          p.x += Math.sin(frame * 0.03) * 0.8;
+          if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+        frame++;
+        if (state.currentStage === 6) requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas.classList.contains('hidden')) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+  </script>
+</body>
+</html>
